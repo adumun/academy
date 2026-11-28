@@ -26,33 +26,30 @@ Maven incorpora los recursos al [classpath](/handbook/java/packages-and-imports/
 
 ## POM de referencia
 
-Baseline del curso: Java 21, JavaFX 21.0.6, MariaDB Connector/J 3.5.11. El ejemplo es no modular. Las versiones se mantienen alineadas con las guías docentes; no son una afirmación de que sean las más recientes.
+Baseline del curso: Java 21, JavaFX 21.0.6, MariaDB Connector/J 3.5.11. El ejemplo es no modular y corresponde exactamente al módulo JDBC/JavaFX que se construye y prueba en CI. Incluye JUnit y Surefire para ejecutar las pruebas de integración. Las versiones se mantienen alineadas con las guías docentes; no son una afirmación de que sean las más recientes. El árbol anterior es ilustrativo: el módulo real usa las clases y recursos de los ejemplos canónicos, no esa estructura de paquetes exacta.
 
+<!-- example:maven-reference-jdbc-pom -->
 ```xml
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>cl.adumun.examples</groupId>
-    <artifactId>libros-app</artifactId>
+    <groupId>cl.adumun.academy</groupId>
+    <artifactId>handbook-jdbc</artifactId>
     <version>1.0.0</version>
-
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <javafx.version>21.0.6</javafx.version>
     </properties>
-
     <dependencies>
         <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-controls</artifactId>
+            <groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId>
             <version>${javafx.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-fxml</artifactId>
+            <groupId>org.openjfx</groupId><artifactId>javafx-fxml</artifactId>
             <version>${javafx.version}</version>
         </dependency>
         <dependency>
@@ -60,8 +57,13 @@ Baseline del curso: Java 21, JavaFX 21.0.6, MariaDB Connector/J 3.5.11. El ejemp
             <artifactId>mariadb-java-client</artifactId>
             <version>3.5.11</version>
         </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.4</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
-
     <build>
         <plugins>
             <plugin>
@@ -70,11 +72,13 @@ Baseline del curso: Java 21, JavaFX 21.0.6, MariaDB Connector/J 3.5.11. El ejemp
                 <version>3.13.0</version>
             </plugin>
             <plugin>
-                <groupId>org.openjfx</groupId>
-                <artifactId>javafx-maven-plugin</artifactId>
-                <version>0.0.8</version>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
                 <configuration>
-                    <mainClass>app.Main</mainClass>
+                    <failIfNoTests>true</failIfNoTests>
+                    <forkedProcessTimeoutInSeconds>240</forkedProcessTimeoutInSeconds>
+                    <systemPropertyVariables><prism.order>sw</prism.order></systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>
@@ -91,7 +95,7 @@ Baseline del curso: Java 21, JavaFX 21.0.6, MariaDB Connector/J 3.5.11. El ejemp
 | mvn clean compile | Limpiar y compilar fuentes |
 | mvn dependency:tree | Inspeccionar dependencias |
 | mvn test | Ejecutar pruebas configuradas |
-| mvn javafx:run | Iniciar la aplicación JavaFX |
+| mvn javafx:run | Iniciar JavaFX si el plugin está configurado; no está configurado en este POM |
 | mvn package | Empaquetar según el proyecto |
 
 ## Dependencias, plugins y ciclo de vida · complementario
@@ -128,7 +132,7 @@ Invalid target release: Maven está usando un JDK incompatible. Package javafx d
 
 ## Comprobación
 
-Ejecuta mvn -version, mvn clean compile y mvn javafx:run con el ejemplo mínimo de JavaFX. Un build correcto no certifica que MariaDB esté disponible: prueba la conexión por separado.
+Ejecuta mvn -version y mvn clean compile desde `examples/java/handbook/maven/jdbc`. Para iniciar la aplicación, sigue los comandos de classpath de [JavaFX, DAO y MariaDB](/handbook/java/jdbc/javafx-integration/). El goal javafx:run requiere configurar el plugin JavaFX Maven; no forma parte de este POM. Un build correcto no certifica que MariaDB esté disponible: prueba la conexión por separado.
 
 ## De las fuentes al artefacto
 
@@ -154,7 +158,7 @@ Si javac compila un ejemplo simple pero Maven informa Invalid target release, co
 
 ## Proyecto Maven ejecutable de referencia
 
-El repositorio incluye `examples/java/handbook/maven/json-junit/pom.xml`: un proyecto real Java 21 no modular con fuentes en src/main/java y pruebas en src/test/java. Desde su carpeta, `mvn -B -ntp clean test` resuelve dependencias, compila y ejecuta JUnit. Consulta los informes de Surefire y compara con las fichas de serialización JSON y JUnit. No necesita JavaFX ni una base de datos; el POM de referencia anterior conserva otro propósito.
+El repositorio incluye `examples/java/handbook/maven/json-junit/pom.xml`: un proyecto real Java 21 no modular con fuentes en src/main/java y pruebas en src/test/java. Desde su carpeta, `mvn -B -ntp clean test` resuelve dependencias, compila y ejecuta JUnit. Consulta los informes de Surefire y compara con las fichas de serialización JSON y JUnit. No necesita JavaFX ni una base de datos; el POM JDBC/JavaFX de referencia anterior se verifica con `xvfb-run -a bash scripts/test-jdbc-mariadb.sh` desde la raíz, que prepara el servidor desechable y ejecuta sus pruebas. Los comandos help:effective-pom y dependency:tree son ejercicios de diagnóstico, no pruebas de conexión.
 
 ## Conceptos relacionados
 

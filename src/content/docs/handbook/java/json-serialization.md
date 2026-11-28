@@ -13,6 +13,7 @@ description: "Dependencias, conversiones, tipos genéricos y validación."
 
 En el bloque dependencies del POM añade jackson-databind. La versión 2.18.3 es la fijada en la guía docente de ejemplo, no una recomendación de versión más reciente ni una certificación de seguridad.
 
+<!-- example:jackson-pom-dependency -->
 ```xml
 <dependency>
     <groupId>com.fasterxml.jackson.core</groupId>

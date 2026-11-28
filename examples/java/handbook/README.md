@@ -17,3 +17,9 @@ ADU-224: módulo Maven `maven/javafx/`, fuentes Java y FXML canónicas y job Xvf
 ## Cierre de ejemplos Java autónomos (ADU-236)
 
 Cinco fichas nuevas sincronizadas con fuentes ejecutables: programación (Hola), igualdad y hash, Scanner (incluido reintento ante entrada inválida), paquetes/imports (ejecución por nombre cualificado app.PaquetesDemo) y Observer (publicación, retiro y snapshot de suscriptores). El índice JDBC referencia la misma región listarTodos ya ejecutada en el módulo MariaDB; no duplica implementación. Se añaden ocho ejecuciones JDK con salidas exactas; igualdad y Observer incluyen comprobaciones de contrato. No se declara cobertura de concurrencia en Observer ni validación interactiva de terminal real en Scanner. Resultados pendientes del gate CI.
+
+## Inventario de verificación del Handbook (ADU-236)
+
+El inventario se deriva de snippets.json, maven-snippets.json y verification-inventory.json. `node scripts/check-handbook-java-inventory.mjs` exige una clasificación única para cada ficha Markdown/MDX y que los bloques Java/XML exteriores estén registrados; ignora fences literales anidados en ejemplos Markdown. Un PASS de inventario indica clasificación, no calidad pedagógica ni ejecución de todo el contenido. Las fichas restantes tienen estrategia y estado pending-review, no un PASS artificial. Las fichas canónicas deben superar además los gates de sincronización y ejecución correspondientes.
+
+Se incorporan Java/POO aplicado a persistencia (mismo Libro y LibroDao, tres pruebas adicionales de colección, consulta real y fallo de lectura inyectado), Main del experimento de entorno (salida 10, no depurador interactivo) y el POM real del módulo JDBC/JavaFX (sin plugin javafx:run). El POM se sincroniza como XML y se construye con el gate JDBC. El resto requiere revisión de contenido, SQL real, JSON, procedimientos de herramientas o navegación. No se certifica revisión visual o entorno Windows. CI pendiente para el incremento.

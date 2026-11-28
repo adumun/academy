@@ -59,6 +59,7 @@ JUnit puede inyectar un directorio temporal mediante `@TempDir Path carpeta`. Ú
 
 En un proyecto Maven Java 21 no modular, agrega esta dependencia en dependencies y el plugin en build/plugins. Son versiones de ejemplo fijadas de JUnit 5 y Surefire, no una afirmación de que sean las últimas.
 
+<!-- example:junit-pom-dependency -->
 ```xml
 <dependency>
     <groupId>org.junit.jupiter</groupId>
@@ -68,11 +69,15 @@ En un proyecto Maven Java 21 no modular, agrega esta dependencia en dependencies
 </dependency>
 ```
 
+<!-- example:junit-pom-surefire -->
 ```xml
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-surefire-plugin</artifactId>
     <version>3.5.2</version>
+    <configuration>
+        <failIfNoTests>true</failIfNoTests>
+    </configuration>
 </plugin>
 ```
 

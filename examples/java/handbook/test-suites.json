@@ -378,5 +378,14 @@
         "expected": "Observer PASS"
       }
     ]
+  },
+  {
+    "directory": "development-environment",
+    "runs": [
+      {
+        "className": "Main",
+        "expected": "10"
+      }
+    ]
   }
 ]

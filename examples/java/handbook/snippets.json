@@ -417,5 +417,14 @@
         "file": "observer/ObservableDemo.java"
       }
     ]
+  },
+  {
+    "page": "handbook/tools/development-environment.md",
+    "snippets": [
+      {
+        "id": "environment-main",
+        "file": "development-environment/Main.java"
+      }
+    ]
   }
 ]
