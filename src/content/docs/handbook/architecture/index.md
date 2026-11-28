@@ -98,7 +98,7 @@ private void cargar() {
 }
 ```
 
-El controlador de la ficha TableView recibe una implementación de un contrato de lectura `Dao` mediante su constructor y el controller factory de FXMLLoader. Es el ejemplo JavaFX ya existente, con un doble de prueba de lectura; todavía no es el adaptador JDBC completo de `LibroDao`. La inyección de dependencias permite entregar una implementación desde fuera en lugar de construirla en el controlador. Consulta [contratos y dependencias](/handbook/architecture/contracts/). El DAO no conoce controles JavaFX.
+El controlador de la ficha TableView recibe una implementación de un contrato de lectura `Dao` mediante su constructor y el controller factory de FXMLLoader. Es el ejemplo JavaFX ya existente, con un doble de prueba de lectura; todavía no es el adaptador JDBC completo de `LibroDao`. La inyección de dependencias permite entregar una implementación desde fuera en lugar de construirla en el controlador. Consulta [contratos y dependencias](/handbook/architecture/contracts/). El DAO no conoce controles JavaFX. Para el catálogo completo que reutiliza LibroDao y LibroDaoMySql, consulta [JavaFX, DAO y MariaDB de extremo a extremo](/handbook/java/jdbc/javafx-integration/).
 
 ## Sustituir una implementación · complementario
 

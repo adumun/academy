@@ -9,8 +9,17 @@
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <javafx.version>21.0.6</javafx.version>
     </properties>
     <dependencies>
+        <dependency>
+            <groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId><artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
         <dependency>
             <groupId>org.mariadb.jdbc</groupId>
             <artifactId>mariadb-java-client</artifactId>
@@ -36,6 +45,8 @@
                 <version>3.5.2</version>
                 <configuration>
                     <failIfNoTests>true</failIfNoTests>
+                    <forkedProcessTimeoutInSeconds>240</forkedProcessTimeoutInSeconds>
+                    <systemPropertyVariables><prism.order>sw</prism.order></systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>

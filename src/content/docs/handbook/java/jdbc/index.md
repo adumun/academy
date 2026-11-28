@@ -107,6 +107,7 @@ Para configurar credenciales y permisos, comienza por la preparación del motor.
 - [ResultSet](/handbook/java/jdbc/result-set/)
 - [Transacciones](/handbook/java/jdbc/transactions/)
 - [DAO y MVC](/handbook/architecture/)
+- [JavaFX, DAO y MariaDB de extremo a extremo](/handbook/java/jdbc/javafx-integration/)
 - [SQL y CRUD](/handbook/sql/)
 
 ## Documentación oficial

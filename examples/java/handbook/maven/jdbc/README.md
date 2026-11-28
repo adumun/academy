@@ -2,10 +2,10 @@
 
 ADU-225, primer incremento. JDK 21, MariaDB Connector/J 3.5.11 y JUnit Jupiter 5.11.4.
 
-En un entorno Linux aislado con Docker, Maven y Python 3, desde la raíz de Academy:
+En un entorno Linux aislado con Docker, Maven, Python 3, Xvfb, Xauth y GTK 3, desde la raíz de Academy:
 
 ```bash
-bash scripts/test-jdbc-mariadb.sh
+xvfb-run -a bash scripts/test-jdbc-mariadb.sh
 ```
 
 El script crea una instancia desechable de MariaDB 11.4, enlazada exclusivamente a 127.0.0.1:3306, con credenciales aleatorias no persistidas. La cuenta de aplicación tiene únicamente SELECT, INSERT, UPDATE y DELETE en el esquema de práctica. El host % se usa exclusivamente dentro del contenedor efímero para admitir el acceso desde el puente Docker; no es una configuración recomendada para un servidor compartido. No se monta un volumen de datos. La imagen se registra por digest y el servidor registra su versión. No usar contra una instancia existente ni ejecutar con el puerto ocupado.
@@ -29,3 +29,9 @@ Se esperan ocho casos de JdbcCrudDaoTest: listado vacío, inserción confirmada 
 La ficha Transacciones JDBC se vincula al método canónico TransaccionesDemo.actualizarPar. Se explicita el contrato de dos IDs distintos, títulos suministrados y conteo de una fila por sentencia; se intenta rollback ante SQLException o RuntimeException y se conservan errores suprimidos. Un conteo inesperado no prueba necesariamente inexistencia. La conexión es exclusiva y la sentencia se cierra antes de commit. No se promete conocer el resultado de un commit cuya respuesta se pierde.
 
 JdbcTransactionsTest propone ocho casos: commit de la unidad canónica, rollback ante restricción NOT NULL en segunda sentencia, rollback ante conteo inesperado en segunda sentencia, rechazo de identidad duplicada, visibilidad antes/después de commit desde un observador READ_COMMITTED, rollback explícito, savepoint/rollback parcial y auto-commit. Las filas de preparación se confirman y se limpian por sus IDs generados, independientemente de sus títulos. No se cambia el esquema ni se agregan privilegios. El gate requiere los ocho casos exactos y conserva los 25 anteriores. No certifica crash recovery, aislamiento exhaustivo, pool ni integración JavaFX–DAO–MariaDB.
+
+## Quinto incremento — JavaFX y persistencia integrada
+
+CatalogoJdbcApp carga catalogo-jdbc.fxml e inyecta el mismo LibroDaoMySql en CatalogoJdbcController. El módulo JDBC incorpora JavaFX 21.0.6; no se duplican el modelo ni el DAO JDBC. La aplicación educativa opera de forma síncrona y elimina por selección explícita, sin confirmación modal. La ficha javafx-integration contiene las fuentes canónicas y el arranque manual.
+
+El gate completo requiere pantalla (en CI se usa Xvfb). El script genera además una cuenta efímera academy_readonly con SELECT únicamente y credenciales aleatorias enmascaradas. Ocho pruebas FxJdbcIntegrationTest cubren controles CRUD, refresco y cambios externos, validación, conteo cero, fallo controlado de lectura, escritura real con refresco fallido, rechazo real por permisos y reinicio de aplicación en JVM independientes. Los casos de lectura fallida usan un decorador explícito; las escrituras normales delegan al DAO real. Se valida SQL independiente y se limpian registros por prefijo de prueba. No se certifica reinicio del servidor, evaluación visual ni distribución modular.
