@@ -31,7 +31,7 @@ Si buscas conservar el orden de llegada, una secuencia es apropiada. Si necesita
 
 | Operación | Secuencia | Conjunto | Asociación |
 |---|---|---|---|
-| Agregar un valor ya presente | Puede conservar otra ocurrencia | No genera otro elemento igual | Requiere decidir qué hacer con la clave |
+| Agregar un valor ya presente | Puede conservar otra ocurrencia | No genera otro elemento igual | Un valor repetido puede pertenecer a claves distintas; una clave repetida exige una política |
 | Recuperar posición | Según el contrato | No forma parte del contrato general | Se recupera por clave |
 | Recorrer | Orden de la secuencia | Orden depende de implementación | Orden depende de implementación |
 
@@ -44,6 +44,10 @@ Para un registro de llegada, importa el orden y una secuencia conserva todas las
 ## Autocomprobación
 
 Elige una estructura para una cola de atención, un conjunto de códigos autorizados y un inventario consultado por código. Explica qué operación es esencial, cómo tratarías duplicados y qué orden necesitas.
+
+## Comprobación razonada
+
+Con A → 10 y B → 10, actualizar A a 12 conserva B → 10 y dos claves. Rechazar una clave existente en vez de reemplazarla es otra política. Una cola FIFO con llegadas A, B, A conserva tres ocurrencias y entrega primero A; eliminar duplicados alteraría el requisito.
 
 ## Conceptos relacionados
 

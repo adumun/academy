@@ -38,7 +38,7 @@ La relación «es un» expresa sustitución de tipos, no simplemente coincidenci
 ## Ejemplo de sustitución
 
 ```text
-contrato Sensor: leer() devuelve una magnitud numérica
+contrato Sensor: leer() devuelve una magnitud numérica (sin unidad especificada)
 SensorTérmico: leer() obtiene una temperatura
 SensorLuz: leer() obtiene intensidad luminosa
 ```
@@ -55,6 +55,10 @@ Si el consumidor necesita comparar temperaturas, el contrato genérico es insufi
 | ¿Tipos no relacionados comparten una operación? | Capacidad/contrato |
 
 No elijas herencia solo para ahorrar código. Es más importante proteger el significado de los tipos y las reglas del problema.
+
+## Comprobación razonada
+
+Un consumidor de temperatura Celsius no puede interpretar 20 lux como 20 °C. Uno que registra pares magnitud–unidad sí puede registrar ambos si el contrato común incluye esas propiedades. Una figura tiene un color; cambiarlo no convierte la figura en un subtipo de color.
 
 ## Conceptos relacionados
 

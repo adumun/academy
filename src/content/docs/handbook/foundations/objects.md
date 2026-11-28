@@ -39,7 +39,7 @@ El estado puede incluir valores propios y relaciones con otros objetos. Una cons
 ## Contrato y protección del estado
 
 ```text
-contador:
+contador (enteros matemáticos):
     estado privado: valor = 0
     operación incrementar(): valor := valor + 1
     operación decrementar():
@@ -63,6 +63,10 @@ Abstracción decide qué detalles exponer para un propósito; encapsulamiento or
 ## Autocomprobación
 
 Diseña el contrato de un interruptor: estado, consultas, acciones y una regla válida. ¿Necesita un setter arbitrario? ¿Dos interruptores encendidos son el mismo objeto?
+
+## Comprobación razonada
+
+Si A y B designan contadores distintos inicialmente en cero, incrementar A deja A = 1 y B = 0. Si C designa el mismo contador que A, consultar C devuelve 1. Con enteros de rango finito también debe definirse qué ocurre al alcanzar el máximo: incrementar no debe producir un estado inválido por desbordamiento.
 
 ## Conceptos relacionados
 

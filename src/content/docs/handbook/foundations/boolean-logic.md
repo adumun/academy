@@ -28,6 +28,9 @@ Supón que un acceso requiere identificación válida y, además, permiso de inv
 
 | A | B | C | ¿Acceso? |
 |---|---|---|---|
+| falso | falso | falso | No |
+| falso | falso | verdadero | No |
+| falso | verdadero | falso | No |
 | falso | verdadero | verdadero | No |
 | verdadero | falso | falso | No |
 | verdadero | verdadero | falso | Sí |
@@ -39,6 +42,10 @@ Sin paréntesis, una agrupación diferente podría permitir acceso sin identific
 ## Autocomprobación
 
 Escribe una condición de rango inclusivo y su negación. Comprueba los extremos y los valores inmediatamente fuera del rango. Después formula una condición para permitir exactamente una de dos opciones. Las tablas de verdad permiten verificar equivalencia lógica sin ejecutar un programa.
+
+## Comprobación razonada
+
+Para 9, 10, 20 y 21, la condición inclusiva produce falso, verdadero, verdadero y falso; su negación produce lo contrario. XOR devuelve falso para falso/falso y verdadero/verdadero; verdadero en las otras dos combinaciones. Ninguna combinación con identificación inválida permite acceso.
 
 ## Conceptos relacionados
 
