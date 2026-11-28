@@ -90,4 +90,11 @@ cases = root.findall('testcase')
 assert len(cases) == len(expected) and {c.attrib['name'] for c in cases} == expected
 assert all(c.find(tag) is None for c in cases for tag in ('failure','error','skipped'))
 print('JavaFX JDBC integration: 8/8 PASS')
+report = report.with_name('TEST-PersistenciaFundamentosTest.xml')
+root = ET.parse(report).getroot()
+expected = {'modeloYColeccion', 'consultaVaciaYDosFilasReales', 'falloDeLecturaNoEsListaVacia'}
+cases = root.findall('testcase')
+assert len(cases) == len(expected) and {c.attrib['name'] for c in cases} == expected
+assert all(c.find(tag) is None for c in cases for tag in ('failure','error','skipped'))
+print('Java persistence fundamentals: 3/3 PASS')
 PY

@@ -29,8 +29,9 @@ Las siguientes secciones presentan una síntesis en el contexto de persistencia.
 
 Una clase define estructura y comportamiento; una instancia representa un objeto concreto. Para mapear una tabla, el modelo debe representar sus atributos y proteger su estado.
 
+<!-- example:persistence-fundamentals-model -->
 ```java
-public class Libro {
+public final class Libro {
     private final int id;
     private final String titulo;
 
@@ -39,13 +40,8 @@ public class Libro {
         this.titulo = titulo;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public String getTitulo() {
-        return titulo;
-    }
+    public int getId() { return id; }
+    public String getTitulo() { return titulo; }
 }
 ```
 
@@ -53,13 +49,16 @@ El ID identifica el registro, no su posición en una lista. final impide reasign
 
 ## Colecciones y genéricos
 
+El fragmento pertenece a un método que recibe un PrintStream llamado salida; en una ejecución de consola puede usarse System.out. Importa java.util.List y java.util.ArrayList.
+
+<!-- example:persistence-fundamentals-collection -->
 ```java
 List<Libro> libros = new ArrayList<>();
 libros.add(new Libro(1, "Java"));
 libros.add(new Libro(2, "SQL"));
 
 for (Libro libro : libros) {
-    System.out.println(libro.getTitulo());
+    salida.println(libro.getTitulo());
 }
 ```
 
@@ -67,11 +66,23 @@ for (Libro libro : libros) {
 
 ## Interfaces y polimorfismo
 
+<!-- example:persistence-fundamentals-contract -->
 ```java
+import java.sql.SQLException;
+import java.util.List;
+
 public interface LibroDao {
     List<Libro> listarTodos() throws SQLException;
+    int insertar(Libro libro) throws SQLException;
+    int actualizar(Libro libro) throws SQLException;
+    int eliminar(int id) throws SQLException;
 }
+```
 
+La composición selecciona la implementación JDBC concreta fuera del consumidor:
+
+<!-- example:persistence-fundamentals-composition -->
+```java
 LibroDao dao = new LibroDaoMySql();
 ```
 
@@ -79,14 +90,15 @@ La declaración del contrato permite cambiar la implementación sin cambiar el c
 
 ## Excepciones
 
-SQLException es verificada: Java exige capturarla o declararla. El DAO puede propagarla; el controlador decide cómo informar al usuario.
+El fragmento pertenece a mostrarCantidad, que recibe el DAO y dos PrintStream (salida y errores). SQLException es verificada: Java exige capturarla o declararla. El DAO puede propagarla; el controlador decide cómo informar al usuario.
 
+<!-- example:persistence-fundamentals-consumer -->
 ```java
 try {
     List<Libro> libros = dao.listarTodos();
-    System.out.println(libros.size());
+    salida.println(libros.size());
 } catch (SQLException e) {
-    System.err.println("No se pudieron consultar los libros");
+    errores.println("No se pudieron consultar los libros");
 }
 ```
 
@@ -115,6 +127,10 @@ El constructor reúne los valores de una fila en un objeto; los genéricos indic
 ### Comprobar el modelo antes de conectar
 
 En un proyecto de práctica, coloca el modelo en Libro.java y la creación de instancias dentro de un método main de otra clase. Importa java.util.List y java.util.ArrayList. Comprueba dos libros y una lista vacía sin instalar MariaDB. Después integra la lectura JDBC y repite las expectativas con datos de prueba. La segunda prueba incorpora el motor y el driver; que la primera pase no demuestra que la segunda funcione.
+
+## Verificación reproducible
+
+El módulo `examples/java/handbook/maven/jdbc` reutiliza el modelo y DAO de la ficha de arquitectura. `PersistenciaFundamentosDemo` contiene los fragmentos ejecutables y `PersistenciaFundamentosTest` comprueba colección y atributos sin consultar la base, lectura real de cero y dos filas, y comunicación diferenciada de un fallo de lectura inyectado. La consulta real usa un DAO nuevo; la prueba confirma el contenido mediante SQL independiente. Ejecuta desde la raíz `xvfb-run -a bash scripts/test-jdbc-mariadb.sh` con Docker, JDK 21, Maven y Xvfb. Consulta el resultado del gate del commit antes de considerar la prueba aprobada. El fallo inyectado no equivale a una caída real del servidor.
 
 ## Conceptos relacionados
 

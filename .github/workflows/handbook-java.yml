@@ -45,6 +45,8 @@ jobs:
           javac -version
       - name: Verify canonical snippet synchronization
         run: node scripts/sync-java-snippets.mjs
+      - name: Check Handbook verification inventory
+        run: node scripts/check-handbook-java-inventory.mjs
       - name: Test compiler diagnostic parser
         run: node --test scripts/test-java-compiler-diagnostics.mjs
       - name: Compile and execute canonical sources

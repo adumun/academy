@@ -424,5 +424,43 @@
         "region": "list"
       }
     ]
+  },
+  {
+    "page": "handbook/java/fundamentals.md",
+    "snippets": [
+      {
+        "id": "persistence-fundamentals-model",
+        "file": "maven/jdbc/src/main/java/Libro.java"
+      },
+      {
+        "id": "persistence-fundamentals-collection",
+        "file": "maven/jdbc/src/main/java/PersistenciaFundamentosDemo.java",
+        "region": "collection"
+      },
+      {
+        "id": "persistence-fundamentals-contract",
+        "file": "maven/jdbc/src/main/java/LibroDao.java"
+      },
+      {
+        "id": "persistence-fundamentals-composition",
+        "file": "maven/jdbc/src/main/java/PersistenciaFundamentosDemo.java",
+        "region": "composition"
+      },
+      {
+        "id": "persistence-fundamentals-consumer",
+        "file": "maven/jdbc/src/main/java/PersistenciaFundamentosDemo.java",
+        "region": "consumer"
+      }
+    ]
+  },
+  {
+    "page": "handbook/tools/maven/index.md",
+    "snippets": [
+      {
+        "id": "maven-reference-jdbc-pom",
+        "file": "maven/jdbc/pom.xml",
+        "language": "xml"
+      }
+    ]
   }
 ]
