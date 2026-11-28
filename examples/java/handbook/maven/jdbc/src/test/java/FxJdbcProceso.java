@@ -11,6 +11,8 @@ public final class FxJdbcProceso {
         var fallo = new AtomicReference<Throwable>();
         Platform.startup(() -> {
             Platform.setImplicitExit(false);
+        });
+        Platform.runLater(() -> {
             Stage stage = new Stage();
             try {
                 new CatalogoJdbcApp.Ventana().start(stage);
@@ -42,6 +44,19 @@ public final class FxJdbcProceso {
                         if (ui.contiene(titulo)) throw new AssertionError("Registro reapareció");
                     }
                     case "solo-lectura" -> {
+                        ui.exigirEstado("Listado actualizado.");
+                        try (var con = database.DatabaseConnection.getConnection();
+                             var ps = con.prepareStatement("SELECT CURRENT_USER()");
+                             var rs = ps.executeQuery()) {
+                            if (!rs.next() || !rs.getString(1).startsWith("academy_readonly@"))
+                                throw new AssertionError("Cuenta SQL inesperada");
+                        }
+                        try {
+                            new LibroDaoMySql().insertar(new Libro(0, titulo + "-denegado"));
+                            throw new AssertionError("La cuenta de solo lectura permitió INSERT");
+                        } catch (java.sql.SQLException e) {
+                            if (e.getErrorCode() != 1142) throw e;
+                        }
                         ui.seleccionar(titulo);
                         ui.entrada().setText(titulo + "-denegado");
                         ui.pulsar("btnActualizar");
