@@ -1,0 +1,77 @@
+[
+  {
+    "page": "handbook/foundations/json.md",
+    "snippets": [
+      {
+        "id": "json-sensor",
+        "file": "tools/json-sensor.json",
+        "language": "json"
+      },
+      {
+        "id": "json-measurements",
+        "file": "tools/json-measurements.json",
+        "language": "json"
+      }
+    ]
+  },
+  {
+    "page": "handbook/tools/git.md",
+    "snippets": [
+      {
+        "id": "git-workflow",
+        "file": "tools/git-workflow.sh",
+        "language": "bash"
+      },
+      {
+        "id": "git-feature",
+        "file": "tools/git-feature.sh",
+        "language": "bash"
+      }
+    ]
+  },
+  {
+    "page": "handbook/tools/git-branching.md",
+    "snippets": [
+      {
+        "id": "git-branch-inspection",
+        "file": "tools/git-branch-inspection.sh",
+        "language": "bash"
+      }
+    ]
+  },
+  {
+    "page": "handbook/tools/markdown.md",
+    "snippets": [
+      {
+        "id": "markdown-project",
+        "file": "tools/markdown-project.md",
+        "language": "markdown"
+      },
+      {
+        "id": "markdown-execution",
+        "file": "tools/markdown-execution.md",
+        "language": "markdown"
+      }
+    ]
+  },
+  {
+    "page": "handbook/tools/terminal.md",
+    "snippets": [
+      {
+        "id": "terminal-versions",
+        "file": "tools/terminal-versions.sh",
+        "language": "bash"
+      },
+      {
+        "id": "terminal-bash",
+        "file": "tools/terminal-bash.sh",
+        "language": "bash"
+      },
+      {
+        "id": "terminal-powershell",
+        "file": "tools/terminal-powershell.ps1",
+        "language": "powershell"
+      }
+    ]
+  }
+]

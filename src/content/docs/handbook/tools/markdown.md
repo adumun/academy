@@ -7,6 +7,7 @@ description: "Títulos, listas, enlaces, bloques, tablas y README reproducible."
 
 Markdown es un lenguaje de marcado ligero para estructurar texto. No ejecuta el código que contiene. Algunos dialectos, como GitHub Flavored Markdown, añaden tablas y listas de tareas.
 
+<!-- tool-example:markdown-project -->
 ````markdown
 # Proyecto
 ## Objetivo
@@ -42,6 +43,7 @@ Markdown permite que un lector interprete convenciones de texto como títulos, l
 
 ### Documentar una ejecución
 
+<!-- tool-example:markdown-execution -->
 ````markdown
 ## Ejecutar
 
@@ -69,3 +71,7 @@ La salida esperada expresa un criterio, no una prueba realizada. Una imagen nece
 ## Procedencia didáctica
 
 Adaptación original de [material docente](https://github.com/cmartinezs/DSY1102-DESARROLLO-ORIENTADO-OBJETOS-2026-2/blob/a28dbca877a9ef6e0105777cae48ba4fa252f10c/docs/extras/markdown/README.md), versión fija; los ejemplos son independientes.
+
+## Verificación reproducible
+
+Los bloques se registran en `examples/java/handbook/tool-snippets.json`. El gate `python3 scripts/test-handbook-tools.py` compara los ejemplos con sus fuentes y verifica su comportamiento. Consulta CI del commit. Se renderizan ambos ejemplos con Mistune y listas de tareas; se inspecciona el HTML sin ejecutar Java ni abrir enlaces externos. No equivale a revisión visual de GitHub o Starlight.

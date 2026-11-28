@@ -9,6 +9,7 @@ description: "Objetos, arreglos, valores, sintaxis, estructura y validación."
 
 JSON (JavaScript Object Notation) es un formato textual de intercambio de datos. No es un lenguaje de programación; no necesitas conocer JavaScript para utilizarlo. Un documento representa un valor que puede ser objeto, arreglo, número, texto, booleano o null.
 
+<!-- tool-example:json-sensor -->
 ```json
 {
   "sensor": "A",
@@ -44,6 +45,7 @@ JSON representa datos mediante una gramática de texto. El objeto JSON no es una
 
 ### Lectura por niveles
 
+<!-- tool-example:json-measurements -->
 ```json
 {
   "mediciones": [
@@ -85,3 +87,7 @@ Diseña una representación de dos puntos con coordenadas y un campo opcional. I
 ## Procedencia didáctica
 
 Adaptación original de [material docente versionado](https://github.com/cmartinezs/DSY1102-DESARROLLO-ORIENTADO-OBJETOS-2026-2/blob/a28dbca877a9ef6e0105777cae48ba4fa252f10c/docs/extras/puentes-unidad-02/02-json-desde-cero.md). Los ejemplos no requieren un proyecto de negocio específico.
+
+## Verificación reproducible
+
+Los bloques se registran en `examples/java/handbook/tool-snippets.json`. El gate `python3 scripts/test-handbook-tools.py` compara los ejemplos con sus fuentes y verifica su comportamiento. Consulta CI del commit. Se comprueban tipos, valores, ausencia y errores de sintaxis; la unicidad de claves es una política explícita del validador.
