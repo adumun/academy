@@ -25,7 +25,7 @@ for (const suite of suites) {
         run('javac', ['--release', '21', '-encoding', 'UTF-8', '-d', out, ...files.map(name => join(dir, name))]);
         const executed = new Set();
         for (const test of suite.runs) {
-            if (!/^[A-Za-z][A-Za-z0-9]*$/.test(test.className) || executed.has(test.className)) throw new Error('Invalid test ' + test.className);
+            if (!/^[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*)*$/.test(test.className) || executed.has(test.className)) throw new Error('Invalid test ' + test.className);
             executed.add(test.className);
             const actual = run('java', ['-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8', '-cp', out, test.className]);
             if (test.expected !== null && actual !== test.expected) throw new Error(test.className + ': unexpected output ' + JSON.stringify(actual));

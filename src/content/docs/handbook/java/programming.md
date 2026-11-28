@@ -13,6 +13,7 @@ Un programa es una secuencia y estructura de instrucciones que un computador pue
 
 En Java, un archivo .java contiene código fuente. javac es el compilador: comprueba la sintaxis y los tipos y genera archivos .class con bytecode. La JVM (Java Virtual Machine) ejecuta ese bytecode. El JDK (Java Development Kit) proporciona herramientas de desarrollo, incluido javac, además del entorno de ejecución.
 
+<!-- example:programming-hola -->
 ```java
 public class Hola {
 

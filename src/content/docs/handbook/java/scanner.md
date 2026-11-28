@@ -13,6 +13,7 @@ System.in es la entrada estándar del proceso; normalmente proviene del teclado,
 
 Archivo `ScannerDemo.java`. Guarda el siguiente código y ejecuta `javac --release 21 ScannerDemo.java` y `java ScannerDemo` con JDK 21. No requiere dependencias externas.
 
+<!-- example:scanner-next-line -->
 ```java
 import java.util.Scanner;
 
@@ -51,6 +52,7 @@ Scanner utiliza un delimitador para reconocer tokens. nextInt analiza el siguien
 
 ## Alternativa: leer líneas y convertir
 
+<!-- example:scanner-retry -->
 ```java
 try (java.util.Scanner lector = new java.util.Scanner("abc\n21\n")) {
     while (lector.hasNextLine()) {

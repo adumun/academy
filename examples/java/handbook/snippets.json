@@ -367,5 +367,55 @@
         "region": "path"
       }
     ]
+  },
+  {
+    "page": "handbook/java/equality.md",
+    "snippets": [
+      {
+        "id": "equality-coordinates",
+        "file": "equality/IgualdadDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/programming.md",
+    "snippets": [
+      {
+        "id": "programming-hola",
+        "file": "programming/Hola.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/scanner.md",
+    "snippets": [
+      {
+        "id": "scanner-next-line",
+        "file": "scanner/ScannerDemo.java"
+      },
+      {
+        "id": "scanner-retry",
+        "file": "scanner/ScannerFragmentsTest.java",
+        "region": "retry"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/packages-and-imports.md",
+    "snippets": [
+      {
+        "id": "packages-app",
+        "file": "packages-and-imports/PaquetesDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/architecture/observer.md",
+    "snippets": [
+      {
+        "id": "observer-publish",
+        "file": "observer/ObservableDemo.java"
+      }
+    ]
   }
 ]

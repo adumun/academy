@@ -18,6 +18,7 @@ Cuando cambia el [estado de un objeto](/handbook/java/classes-and-objects/), var
 
 Para implementar este patrón en Java, consulta [interfaces](/handbook/java/interfaces/) y [lambdas](/handbook/java/lambdas/). Estos conocimientos son específicos del ejemplo, no del patrón.
 
+<!-- example:observer-publish -->
 ```java
 import java.util.ArrayList;
 import java.util.List;

@@ -30,6 +30,7 @@ El flujo habitual es aplicación → API JDBC → driver → servidor. El result
 
 Supone una tabla libro con columnas id y titulo, un driver en Maven y variables de entorno DB_USER y DB_PASSWORD configuradas. Es un [método](/handbook/java/methods/) para listar registros dentro de una clase que importa java.sql y java.util; el modelo Libro se explica en la ficha de POO.
 
+<!-- example:jdbc-index-list -->
 ```java
 public List<Libro> listarTodos() throws SQLException {
     String sql = "SELECT id, titulo FROM libro ORDER BY id";
