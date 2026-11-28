@@ -9,6 +9,12 @@
       {
         "id": "gson-typed-list",
         "file": "maven/json-junit/src/main/java/DemoGson.java"
+      },
+      {
+        "id": "jackson-pom-dependency",
+        "file": "maven/json-junit/pom.xml",
+        "language": "xml",
+        "region": "jackson-dependency"
       }
     ]
   },
@@ -22,6 +28,18 @@
       {
         "id": "rango-junit",
         "file": "maven/json-junit/src/test/java/RangoTest.java"
+      },
+      {
+        "id": "junit-pom-dependency",
+        "file": "maven/json-junit/pom.xml",
+        "language": "xml",
+        "region": "junit-dependency"
+      },
+      {
+        "id": "junit-pom-surefire",
+        "file": "maven/json-junit/pom.xml",
+        "language": "xml",
+        "region": "surefire-plugin"
       }
     ]
   },
