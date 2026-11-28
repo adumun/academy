@@ -36,6 +36,8 @@ Una prueba necesita un resultado esperado independiente de lo que implemente el 
 
 ### Matriz de ejemplo: contador entre 0 y 100
 
+El límite superior de 100 es una regla de este contrato, no una propiedad universal de los contadores.
+
 | Estado inicial | Operación | Resultado esperado | Estado final |
 |---|---|---|---|
 | 0 | Aumentar 1 | Aceptación | 1 |
@@ -48,6 +50,10 @@ El límite no se prueba únicamente con valores típicos. El caso de rechazo tam
 ## Niveles de comprobación
 
 Una prueba unitaria aísla una unidad de comportamiento; una de integración verifica interacción entre componentes reales o configurados para la prueba; una prueba de extremo a extremo verifica un flujo completo desde la entrada hasta el resultado. Los límites concretos dependen de la arquitectura. Una prueba del modelo no certifica la persistencia ni la interacción gráfica; una prueba manual útil registra datos, pasos, resultado y versión. Un doble de prueba ayuda a controlar una dependencia, pero no prueba la implementación real sustituida.
+
+## Comprobación razonada
+
+Si una implementación incrementa desde 100 y después comunica rechazo, la prueba debe detectar que dejó el estado en 101 aunque el mensaje sea el esperado. Registra por separado resultados esperado y observado. Una matriz de casos todavía no ejecutada no es evidencia de ejecución.
 
 ## Conceptos relacionados
 

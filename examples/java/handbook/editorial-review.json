@@ -88,5 +88,85 @@
     "case": "Guardado fallido y restauración de una versión anterior.",
     "expected": "Comunicar fallo, comprobar almacenamiento y posible pérdida de B.",
     "limitation": "Modelo de estados; no prueba durabilidad ni recuperación ante caída."
+  },
+  {
+    "page": "handbook/foundations/problem-solving.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Traza inicial ambigua; faltaba intervalo degenerado.",
+    "change": "Con mínimo = máximo = 10 y secuencia 9, 10, 10, 11, el resultado es 2: el intervalo inclusivo admite las dos ocurrencias de 10. Si mínimo = 20 y máximo = 10, se rechaza incluso una secuencia vacía; primero se validan los límites.",
+    "case": "Intervalo [10,10], duplicados; intervalo invertido y vacío.",
+    "expected": "2; rechazo, no 0.",
+    "limitation": "Números comparables y secuencias finitas; no define NaN."
+  },
+  {
+    "page": "handbook/foundations/programming-math.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Cantidad no nula ambiguo respecto a null y cero.",
+    "change": "Para −2 y 2, suma 0, cantidad 2 y promedio 0; sin mediciones no hay promedio. Para 1 y 2, el promedio matemático es 1,5: documenta cómo representar esa fracción. Si la base pasa de 0 a 10, el incremento absoluto es 10, pero la variación relativa a cero no está definida sin una convención.",
+    "case": "−2/2, vacío, 1/2 y base cero.",
+    "expected": "0; ausencia; 1,5; variación relativa indefinida.",
+    "limitation": "Aritmética ideal, no prueba precisión, redondeo ni overflow."
+  },
+  {
+    "page": "handbook/foundations/programs.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Contrato de máximo contradictorio respecto a secuencia vacía.",
+    "change": "El promedio de exactamente tres mediciones 3, 5, 7 es 5. Para una longitud variable, dividir siempre por tres deja de ser válido. Para el máximo, una secuencia unitaria −5 devuelve −5; una vacía informa ausencia y −5, −2, −8 devuelve −2. La traza es razonamiento, no ejecución.",
+    "case": "Promedio de tres valores; máximo unitario, vacío y negativos.",
+    "expected": "5; −5; ausencia; −2.",
+    "limitation": "Pseudocódigo, sin ejecución por runtime."
+  },
+  {
+    "page": "handbook/foundations/testing.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Límite de 100 específico del ejemplo y riesgo de prueba que solo observa mensajes.",
+    "change": "Si una implementación incrementa desde 100 y después comunica rechazo, la prueba debe detectar que dejó el estado en 101 aunque el mensaje sea el esperado. Registra por separado resultados esperado y observado. Una matriz de casos todavía no ejecutada no es evidencia de ejecución.",
+    "case": "Rechazo con estado final 101.",
+    "expected": "FAIL: debía rechazar y conservar 100.",
+    "limitation": "Matriz razonada, no ejecución de un contador concreto."
+  },
+  {
+    "page": "handbook/foundations/values-and-types.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Se pedía reconocer una declaración que el pseudocódigo no mostraba; se mezclaba valor y representación.",
+    "change": "A y B designan el mismo contador, por eso consultar A devuelve 1 tras incrementar mediante B. Si B designara un contador independiente con el mismo valor inicial, A seguiría en 0. Un nombre no reasignable no necesariamente protege el estado mutable. El texto «7» requiere una conversión válida para interpretarse como número.",
+    "case": "Alias frente a objeto independiente; texto «7».",
+    "expected": "A=1 con alias; A=0 con objeto independiente; conversión explícita.",
+    "limitation": "Semántica conceptual, no presupone representación de memoria."
+  },
+  {
+    "page": "handbook/tools/filesystem.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Base de resolución relativa y diferencias entre sistemas poco explícitas.",
+    "change": "Desde proyecto, datos/entrada.txt designa el archivo. Desde proyecto/src, ../datos/entrada.txt y desde proyecto/datos, entrada.txt designan la misma entrada. Un enlace relativo en documentación puede resolverse desde el documento, no desde la terminal. Raíces, separadores y sensibilidad a mayúsculas dependen del sistema y herramienta.",
+    "case": "Tres directorios y rutas.",
+    "expected": "Las tres rutas apuntan a la misma entrada del árbol.",
+    "limitation": "Traza conceptual; no verifica ZIP, permisos, enlaces simbólicos ni Windows."
+  },
+  {
+    "page": "handbook/troubleshooting/index.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Existencia de registro no demuestra escritura actual; falta distinguir autenticación y autorización.",
+    "change": "Un error 1045 durante la conexión orienta a rechazo de autenticación; un 1142 al ejecutar una operación con una sesión válida orienta a autorización. Ninguno demuestra por sí solo una causa única. Si un build falla descargando un plugin, las pruebas posteriores pueden no haberse ejecutado. Registra fase, código, observación y comprobaciones pendientes antes de modificar código.",
+    "case": "Conexión 1045, sentencia 1142, build interrumpido.",
+    "expected": "Distinguir autenticación, autorización y preparación; no declarar pruebas no ejecutadas.",
+    "limitation": "Diagnóstico razonado; no reproduce errores ni certifica depuración manual."
+  },
+  {
+    "page": "handbook/index.md",
+    "strategy": "navigation",
+    "status": "editorial-reviewed",
+    "observation": "Accesos explícitos omitidos y SQL ausente de tabla de selección.",
+    "change": "Las fichas pueden contener fuentes canónicas ejecutadas, datos o procedimientos verificados, o explicaciones revisadas mediante razonamiento. Una salida esperada no equivale a ejecución. Consulta la evidencia del commit cuando corresponda. La validación estructural comprueba rutas, taxonomía y alcanzabilidad desde el índice, no disponibilidad HTTP externa ni presentación visual.",
+    "case": "Desde Handbook: SQL, Optional y referencias JavaFX.",
+    "expected": "Rutas internas alcanzables desde el índice; niveles diferenciados.",
+    "limitation": "Validación estática, no navegación manual ni producción."
   }
 ]

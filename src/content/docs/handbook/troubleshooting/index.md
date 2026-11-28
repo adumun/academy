@@ -23,7 +23,7 @@ No cambies simultáneamente dependencias, credenciales, consultas y controladore
 | Invalid target release | mvn -version y JDK | [Maven](/handbook/tools/maven/) |
 | No suitable driver | Dependencia y URL | [Connection](/handbook/java/jdbc/connection/) |
 | Connection refused | Servidor, host y puerto | [Connection](/handbook/java/jdbc/connection/) |
-| Access denied | Usuario y permisos | [Connection](/handbook/java/jdbc/connection/) |
+| Access denied | Código SQL, cuenta efectiva, host, autenticación y permisos | [Connection](/handbook/java/jdbc/connection/) |
 | Unknown database | Existencia y nombre del esquema | [SQL](/handbook/sql/) |
 
 ## SQL y mapeo
@@ -54,7 +54,7 @@ Un breakpoint (punto de interrupción) detiene temporalmente la ejecución en un
 
 ## Ejemplo de diagnóstico aislado
 
-La tabla aparece vacía tras guardar. Comprueba primero SELECT directo en MariaDB. Si existe el registro, la escritura funcionó; revisa el refresco del controlador. Si no existe, inspecciona filas afectadas, excepciones y transacción. No agregues objetos artificialmente a la TableView para esconder un fallo de persistencia.
+La tabla aparece vacía tras guardar. Comprueba primero SELECT directo en MariaDB. Si una consulta independiente confirma el registro nuevo (identidad y valores esperados, no solo un título repetido) después de confirmar la transacción, hay evidencia de la escritura; revisa el refresco del controlador. Si no existe, inspecciona filas afectadas, excepciones y transacción. No agregues objetos artificialmente a la TableView para esconder un fallo de persistencia.
 
 ## Receta de diagnóstico por capas · complementario
 
@@ -99,6 +99,10 @@ La primera línea comunica el fallo exterior. Caused by muestra una excepción e
 Un breakpoint pausa la ejecución; step over ejecuta la línea sin entrar en la llamada, step into entra cuando corresponde y resume continúa hasta la siguiente pausa. Comprueba valores antes y después del cambio. Si el problema desaparece al depurar, registra esa observación: la temporización también puede afectar sistemas concurrentes.
 
 No cierres el diagnóstico hasta reproducir el caso corregido y repetir los casos que antes funcionaban.
+
+## Comprobación razonada
+
+Un error 1045 durante la conexión orienta a rechazo de autenticación; un 1142 al ejecutar una operación con una sesión válida orienta a autorización. Ninguno demuestra por sí solo una causa única. Si un build falla descargando un plugin, las pruebas posteriores pueden no haberse ejecutado. Registra fase, código, observación y comprobaciones pendientes antes de modificar código.
 
 ## Conceptos relacionados
 

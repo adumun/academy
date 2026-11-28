@@ -10,7 +10,7 @@ Un proyecto existe como archivos y carpetas reales. Una extensión ayuda a ident
 | Concepto | Significado |
 |---|---|
 | Ruta absoluta | Ubicación desde una raíz del sistema |
-| Ruta relativa | Ubicación respecto al directorio actual |
+| Ruta relativa | Ubicación respecto a una base; para comandos locales suele ser el directorio de trabajo |
 | Raíz de proyecto | Carpeta donde empieza su estructura |
 | Archivo oculto | Entrada que algunas interfaces no muestran por defecto |
 
@@ -54,6 +54,10 @@ Desde proyecto, datos/entrada.txt designa el archivo mostrado. Desde src, ../dat
 ## Autocomprobación
 
 En una carpeta de práctica, crea datos/entrada.txt y localízalo primero desde la raíz y después desde datos. Comprueba que ambas rutas apuntan al mismo archivo. No borres ni renombres archivos del sistema para hacer esta prueba. Elimina únicamente la carpeta temporal que hayas creado si ya no la necesitas.
+
+## Comprobación razonada
+
+Desde proyecto, datos/entrada.txt designa el archivo. Desde proyecto/src, ../datos/entrada.txt y desde proyecto/datos, entrada.txt designan la misma entrada. Un enlace relativo en documentación puede resolverse desde el documento, no desde la terminal. Raíces, separadores y sensibilidad a mayúsculas dependen del sistema y herramienta.
 
 ## Procedencia didáctica
 
