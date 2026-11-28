@@ -18,6 +18,7 @@ SQL (Structured Query Language) es un lenguaje para definir, consultar y modific
 
 Ejecuta en MariaDB local con una cuenta autorizada para crear el esquema. No lo ejecutes sobre bases de datos de terceros.
 
+<!-- sql-example:sql-crud-schema -->
 ```sql
 CREATE DATABASE IF NOT EXISTS preparacion_db;
 USE preparacion_db;
@@ -48,6 +49,7 @@ La nulabilidad indica si una columna admite NULL (ausencia de un valor); el rang
 
 ## Consultar
 
+<!-- sql-example:sql-crud-read -->
 ```sql
 SELECT id, titulo
 FROM libro
@@ -62,6 +64,7 @@ WHERE filtra filas; ORDER BY define su orden. El orden físico de las filas no e
 
 ## Modificar
 
+<!-- sql-example:sql-crud-write -->
 ```sql
 INSERT INTO libro (titulo)
 VALUES ('POO');
@@ -123,3 +126,7 @@ Antes de una escritura por criterio, ejecuta un SELECT con el mismo WHERE para r
 - [Laboratorio guiado JDBC y DAO](https://academic-labs.adumun.cl/activities/dsy1102-jdbc-dao-guiado/)
 - [Microdesafíos](https://academic-labs.adumun.cl/activities/dsy1102-jdbc-microdesafios/)
 - [Detective JDBC](https://academic-labs.adumun.cl/activities/dsy1102-detective-jdbc/)
+
+## Verificación reproducible de los ejemplos SQL
+
+Los bloques SQL de esta ficha están registrados en `examples/java/handbook/sql-snippets.json` y sincronizados con archivos SQL. El gate `python3 scripts/test-handbook-sql.py` arranca un contenedor MariaDB desechable sin publicar puertos y compara resultados y errores del cliente real. Ejecuta desde la raíz del repositorio con Python 3 y Docker; nunca sobre un servidor existente. Consulta los resultados de CI del commit para confirmar el PASS. Los datos de preparación y las consultas de comprobación complementan los bloques publicados; no constituyen ejemplos alternativos.
