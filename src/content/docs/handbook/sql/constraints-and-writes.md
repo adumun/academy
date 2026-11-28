@@ -29,6 +29,7 @@ Una validación en JavaFX mejora la interacción, pero el motor debe proteger la
 
 Ejecuta únicamente sobre preparacion_db desechable. Usa un motor transaccional como InnoDB, encargado del almacenamiento y de las garantías de [transacción](/handbook/java/jdbc/transactions/), para poder confirmar o revertir cambios.
 
+<!-- sql-example:sql-write-insert -->
 ```sql
 INSERT INTO libro (titulo)
 VALUES ('Manual de Java');
@@ -44,6 +45,7 @@ Comprueba qué ID generó la base. En Java, la ficha [PreparedStatement](/handbo
 
 Antes de modificar, ejecuta un SELECT con exactamente el mismo WHERE. El ID 1 es ilustrativo: sustitúyelo por el registro de prueba que elegiste.
 
+<!-- sql-example:sql-write-rollback -->
 ```sql
 START TRANSACTION;
 
@@ -85,6 +87,7 @@ Una restricción declarada en el esquema pertenece al contrato de almacenamiento
 
 ### Ejemplo de integridad sin GUI
 
+<!-- sql-example:sql-constraint-schema -->
 ```sql
 CREATE TABLE nivel_demo (
     id INT PRIMARY KEY,
@@ -96,6 +99,7 @@ INSERT INTO nivel_demo VALUES (1, 'A', 30);
 
 En una versión de MariaDB que aplique CHECK y un esquema desechable, prueba las siguientes sentencias por separado (cada una debe fallar):
 
+<!-- sql-example:sql-constraint-rejections -->
 ```sql
 INSERT INTO nivel_demo VALUES (1, 'B', 20);
 INSERT INTO nivel_demo VALUES (2, 'A', 20);
@@ -111,3 +115,7 @@ La primera viola identidad, la segunda unicidad de etiqueta, la tercera rango y 
 - [UPDATE](https://mariadb.com/kb/en/update/)
 - [DELETE](https://mariadb.com/kb/en/delete/)
 - [START TRANSACTION](https://mariadb.com/kb/en/start-transaction/)
+
+## Verificación reproducible de los ejemplos SQL
+
+Los bloques SQL de esta ficha están registrados en `examples/java/handbook/sql-snippets.json` y sincronizados con archivos SQL. El gate `python3 scripts/test-handbook-sql.py` arranca un contenedor MariaDB desechable sin publicar puertos y compara resultados y errores del cliente real. Ejecuta desde la raíz del repositorio con Python 3 y Docker; nunca sobre un servidor existente. Consulta los resultados de CI del commit para confirmar el PASS. Los datos de preparación y las consultas de comprobación complementan los bloques publicados; no constituyen ejemplos alternativos.

@@ -96,36 +96,6 @@
     "notes": "Revisión editorial de taxonomía, enlaces y navegación; build no equivale a smoke."
   },
   {
-    "page": "handbook/java/jdbc/setup-mariadb.md",
-    "strategy": "sql-procedure",
-    "status": "pending-review",
-    "notes": "SQL y comandos de cliente, credenciales y host local; gate existente usa contenedor con host distinto. Probar los bloques exactos con aislamiento."
-  },
-  {
-    "page": "handbook/sql/constraints-and-writes.md",
-    "strategy": "sql-procedure",
-    "status": "pending-review",
-    "notes": "SQL real, rollback, conteos y rechazos independientes por restricción."
-  },
-  {
-    "page": "handbook/sql/index.md",
-    "strategy": "sql-procedure",
-    "status": "pending-review",
-    "notes": "Esquema de práctica y CRUD en motor desechable."
-  },
-  {
-    "page": "handbook/sql/queries.md",
-    "strategy": "sql-procedure",
-    "status": "pending-review",
-    "notes": "Filtros, JOIN, cardinalidad, agregación y NULL con fixtures deterministas."
-  },
-  {
-    "page": "handbook/sql/relational-model.md",
-    "strategy": "sql-procedure",
-    "status": "pending-review",
-    "notes": "DDL, JOIN y rechazo de FK."
-  },
-  {
     "page": "handbook/tools/filesystem.md",
     "strategy": "conceptual",
     "status": "pending-review",

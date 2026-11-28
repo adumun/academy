@@ -9,6 +9,7 @@ on:
       - 'scripts/*java*.mjs'
       - 'scripts/verify-maven-reports.py'
       - 'scripts/test-jdbc-mariadb.sh'
+      - 'scripts/test-handbook-sql.py'
       - '.github/workflows/handbook-java.yml'
       - 'package.json'
   push:
@@ -19,6 +20,7 @@ on:
       - 'scripts/*java*.mjs'
       - 'scripts/verify-maven-reports.py'
       - 'scripts/test-jdbc-mariadb.sh'
+      - 'scripts/test-handbook-sql.py'
       - '.github/workflows/handbook-java.yml'
       - 'package.json'
 permissions:
@@ -45,6 +47,8 @@ jobs:
           javac -version
       - name: Verify canonical snippet synchronization
         run: node scripts/sync-java-snippets.mjs
+      - name: Verify canonical SQL synchronization
+        run: python3 scripts/test-handbook-sql.py --sync-only
       - name: Check Handbook verification inventory
         run: node scripts/check-handbook-java-inventory.mjs
       - name: Test compiler diagnostic parser
@@ -131,3 +135,5 @@ jobs:
           sudo apt-get install -y xvfb xauth libgtk-3-0t64
       - name: Run JDBC and JavaFX against disposable MariaDB
         run: xvfb-run -a bash scripts/test-jdbc-mariadb.sh
+      - name: Verify published SQL with isolated MariaDB
+        run: python3 scripts/test-handbook-sql.py

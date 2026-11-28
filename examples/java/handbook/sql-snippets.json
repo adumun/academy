@@ -1,0 +1,83 @@
+[
+  {
+    "page": "handbook/sql/index.md",
+    "snippets": [
+      {
+        "id": "sql-crud-schema",
+        "file": "sql/sql-crud-schema.sql"
+      },
+      {
+        "id": "sql-crud-read",
+        "file": "sql/sql-crud-read.sql"
+      },
+      {
+        "id": "sql-crud-write",
+        "file": "sql/sql-crud-write.sql"
+      }
+    ]
+  },
+  {
+    "page": "handbook/sql/queries.md",
+    "snippets": [
+      {
+        "id": "sql-query-filter",
+        "file": "sql/sql-query-filter.sql"
+      },
+      {
+        "id": "sql-query-inner-join",
+        "file": "sql/sql-query-inner-join.sql"
+      },
+      {
+        "id": "sql-query-aggregate",
+        "file": "sql/sql-query-aggregate.sql"
+      }
+    ]
+  },
+  {
+    "page": "handbook/sql/constraints-and-writes.md",
+    "snippets": [
+      {
+        "id": "sql-write-insert",
+        "file": "sql/sql-write-insert.sql"
+      },
+      {
+        "id": "sql-write-rollback",
+        "file": "sql/sql-write-rollback.sql"
+      },
+      {
+        "id": "sql-constraint-schema",
+        "file": "sql/sql-constraint-schema.sql"
+      },
+      {
+        "id": "sql-constraint-rejections",
+        "file": "sql/sql-constraint-rejections.sql"
+      }
+    ]
+  },
+  {
+    "page": "handbook/sql/relational-model.md",
+    "snippets": [
+      {
+        "id": "sql-relational-join",
+        "file": "sql/sql-relational-join.sql"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/jdbc/setup-mariadb.md",
+    "snippets": [
+      {
+        "id": "sql-setup-schema-account",
+        "file": "sql/sql-setup-schema-account.sql"
+      },
+      {
+        "id": "sql-setup-inspect",
+        "file": "sql/sql-setup-inspect.sql"
+      },
+      {
+        "id": "sql-setup-rollback",
+        "file": "sql/sql-setup-rollback.sql"
+      }
+    ]
+  }
+]

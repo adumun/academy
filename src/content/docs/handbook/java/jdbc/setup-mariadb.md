@@ -19,6 +19,7 @@ Preparar un esquema de práctica y una cuenta de aplicación sin permisos admini
 
 Con una cuenta administradora autorizada, ejecuta el siguiente ejemplo. Sustituye el marcador de contraseña por una contraseña local propia antes de ejecutar. Evita guardar ese valor en Git.
 
+<!-- sql-example:sql-setup-schema-account -->
 ```sql
 CREATE DATABASE IF NOT EXISTS preparacion_db;
 
@@ -47,6 +48,7 @@ Conecta utilizando la cuenta de aplicación. El cliente solicitará la contrase�
 mariadb -h localhost -P 3306 -u academy_lab -p preparacion_db
 ```
 
+<!-- sql-example:sql-setup-inspect -->
 ```sql
 SELECT DATABASE();
 SELECT CURRENT_USER();
@@ -115,6 +117,7 @@ Proceso Java → Connector/J → localhost:3306
 
 Solo en el esquema desechable recién preparado, conecta con academy_lab y ejecuta:
 
+<!-- sql-example:sql-setup-rollback -->
 ```sql
 START TRANSACTION;
 INSERT INTO libro (titulo) VALUES ('Prueba local');
@@ -129,3 +132,7 @@ Con un motor transaccional como InnoDB, la fila de esta transacción no debe que
 - [Connection](/handbook/java/jdbc/connection/)
 - [Restricciones y escrituras SQL](/handbook/sql/constraints-and-writes/)
 - [Diagnóstico](/handbook/troubleshooting/)
+
+## Verificación reproducible de los ejemplos SQL
+
+Los bloques SQL de esta ficha están registrados en `examples/java/handbook/sql-snippets.json` y sincronizados con archivos SQL. El gate `python3 scripts/test-handbook-sql.py` arranca un contenedor MariaDB desechable sin publicar puertos y compara resultados y errores del cliente real. Ejecuta desde la raíz del repositorio con Python 3 y Docker; nunca sobre un servidor existente. Consulta los resultados de CI del commit para confirmar el PASS. Se sustituye únicamente el marcador de contraseña por un valor efímero. Se usa el cliente local dentro del contenedor con credencial suministrada por entorno; no se verifica el prompt interactivo ni la configuración de IDE/Windows.
