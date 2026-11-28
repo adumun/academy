@@ -65,6 +65,9 @@ def checked(result, label):
     # Never print SQL text, credentials, or raw SHOW GRANTS output.
     codes = re.findall(r"(?m)^ERROR (\d+) \(([A-Z0-9]+)\)", result.stderr)
     diagnostic = ", ".join(f"{code}/{state}" for code, state in codes) or "no SQL code"
+    supplied = re.search(r"using password: (YES|NO)", result.stderr, re.I)
+    if supplied:
+        diagnostic += "; password supplied=" + supplied.group(1).upper()
     require(result.returncode == 0, f"{label}: exit {result.returncode}; {diagnostic}")
     return result.stdout.strip().splitlines()
 
@@ -75,15 +78,25 @@ class Suite:
         self.snippets = snippets
         self.password = password
         self.executed = set()
+        self.socket = None
 
     def client(self, sql, *, database=True, user=False, expected_error=None, wrong_password=False):
         command = ["docker", "exec", "-i"]
         if user:
-            # MariaDB reads the credential from a private option file, not
-            # from MYSQL_PWD, an inherited environment or a process argument.
+            # This is a synthetic, disposable test credential, not a production
+            # secret. Explicitly bypass client defaults and select the server's
+            # socket and native authentication plugin. The password is read
+            # inside the isolated container, never in host argv or CI output.
+            require(self.socket is not None, "Server socket not established")
             config = "/tmp/academy-sql-client-invalid.cnf" if wrong_password else "/tmp/academy-sql-client.cnf"
-            command += [self.container, "mariadb", "--defaults-file=" + config,
-                        "--protocol=socket", "-h", "localhost", "-P", "3306", "-u", "academy_lab"]
+            shell = ('set -eu; password=$(sed -n "s/^password=//p" "$1"); '
+                     'test -n "$password"; shift; '
+                     'unset MYSQL_PWD MARIADB_PWD; '
+                     'exec mariadb --no-defaults --protocol=socket '
+                     '--default-auth=mysql_native_password --user=academy_lab '
+                     '--password="$password" "$@"')
+            command += [self.container, "sh", "-c", shell, "mariadb", config,
+                        "--socket=" + self.socket]
         else:
             command += [self.container, "sh", "-c",
                         'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb -uroot "$@"', "mariadb"]
@@ -197,6 +210,10 @@ class Suite:
                        'umask 077; cat > "$1"; chmod 600 "$1"; test "$(stat -c %a "$1")" = 600',
                        "sh", path], data="[client]\npassword=" + password + "\n")
         checked(result, "Private client option file")
+        # Compare captured bytes without printing their contents or including them in errors.
+        actual = call(["docker", "exec", self.container, "cat", path])
+        require(actual.returncode == 0 and actual.stdout == "[client]\npassword=" + password + "\n",
+                "Private client option file content mismatch")
 
     def setup(self):
         self.fresh()
@@ -213,8 +230,16 @@ class Suite:
                                "AND authentication_string=PASSWORD('" + self.password + "');",
                                database=False), ["1"], "Created account/plugin/password mismatch")
         print("MariaDB local account and credential match: PASS", flush=True)
+        sockets = self.client("SELECT @@socket;", database=False)
+        require(len(sockets) == 1 and sockets[0].startswith("/") and "\\n" not in sockets[0],
+                "Expected an absolute MariaDB Unix socket")
+        self.socket = sockets[0]
+        self.equal(self.client("SELECT COUNT(*) FROM mysql.user WHERE User='academy_lab' "
+                               "AND Host='localhost' AND ssl_type='';", database=False),
+                   ["1"], "Unexpected account TLS requirement")
         self.configure_client("/tmp/academy-sql-client.cnf", self.password)
         self.configure_client("/tmp/academy-sql-client-invalid.cnf", "invalid-password-for-negative-test")
+        print("MariaDB private credential files and server socket: PASS", flush=True)
         # Isolate authentication from the subsequent published inspection block.
         self.equal(self.client("SELECT CURRENT_USER();", user=True, database=False),
                    ["academy_lab@localhost"], "Application account authentication")
