@@ -13,3 +13,7 @@ Excepciones, fechas y archivos incluyen pruebas de límites de aplicación con D
 Módulos Maven: `maven-snippets.json` registra fichas con dependencias externas para el mismo gate de sincronización. `test-java-sources.mjs` conserva su alcance JDK puro; el job `maven-json-junit` ejecuta pruebas de bibliotecas reales y una regresión deliberada en copia temporal. Comando: `mvn -B -ntp -f examples/java/handbook/maven/json-junit/pom.xml clean test`.
 
 ADU-224: módulo Maven `maven/javafx/`, fuentes Java y FXML canónicas y job Xvfb separado. No equivale a revisión visual ni integración MariaDB.
+
+## Cierre de ejemplos Java autónomos (ADU-236)
+
+Cinco fichas nuevas sincronizadas con fuentes ejecutables: programación (Hola), igualdad y hash, Scanner (incluido reintento ante entrada inválida), paquetes/imports (ejecución por nombre cualificado app.PaquetesDemo) y Observer (publicación, retiro y snapshot de suscriptores). El índice JDBC referencia la misma región listarTodos ya ejecutada en el módulo MariaDB; no duplica implementación. Se añaden ocho ejecuciones JDK con salidas exactas; igualdad y Observer incluyen comprobaciones de contrato. No se declara cobertura de concurrencia en Observer ni validación interactiva de terminal real en Scanner. Resultados pendientes del gate CI.

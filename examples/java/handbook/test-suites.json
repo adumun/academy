@@ -321,5 +321,62 @@
         "expected": "Files PASS"
       }
     ]
+  },
+  {
+    "directory": "equality",
+    "runs": [
+      {
+        "className": "IgualdadDemo",
+        "expected": "false\ntrue\n1"
+      },
+      {
+        "className": "IgualdadTest",
+        "expected": "Igualdad PASS"
+      }
+    ]
+  },
+  {
+    "directory": "programming",
+    "runs": [
+      {
+        "className": "Hola",
+        "expected": "Hola"
+      }
+    ]
+  },
+  {
+    "directory": "scanner",
+    "runs": [
+      {
+        "className": "ScannerDemo",
+        "expected": "21\nSol"
+      },
+      {
+        "className": "ScannerFragmentsTest",
+        "expected": "Entero invalido\n21"
+      }
+    ]
+  },
+  {
+    "directory": "packages-and-imports",
+    "runs": [
+      {
+        "className": "app.PaquetesDemo",
+        "expected": "[Java]"
+      }
+    ]
+  },
+  {
+    "directory": "observer",
+    "runs": [
+      {
+        "className": "ObservableDemo",
+        "expected": "Cambio"
+      },
+      {
+        "className": "ObserverTest",
+        "expected": "Observer PASS"
+      }
+    ]
   }
 ]

@@ -414,5 +414,15 @@
         "file": "maven/jdbc/src/main/java/CatalogoJdbcApp.java"
       }
     ]
+  },
+  {
+    "page": "handbook/java/jdbc/index.md",
+    "snippets": [
+      {
+        "id": "jdbc-index-list",
+        "file": "maven/jdbc/src/main/java/LibroDaoMySql.java",
+        "region": "list"
+      }
+    ]
   }
 ]

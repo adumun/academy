@@ -9,6 +9,7 @@ description: "Organizar clases, resolver nombres, dependencias y recursos."
 
 Un paquete agrupa tipos relacionados y ayuda a evitar colisiones de nombres. Por ejemplo, java.util.List identifica una interfaz del paquete java.util. import permite usar un nombre simple en lugar de repetir el nombre cualificado; no descarga ni instala una biblioteca.
 
+<!-- example:packages-app -->
 ```java
 package app;
 
