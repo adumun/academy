@@ -1,0 +1,8 @@
+{
+  "sensor": "A",
+  "valor": 21.5,
+  "activo": true,
+  "unidad": null,
+  "mediciones": [20, 21, 22],
+  "origen": {"zona": "norte"}
+}

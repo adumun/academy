@@ -8,6 +8,7 @@ const examples = join(root, 'examples/java/handbook');
 const load = name => JSON.parse(readFileSync(join(examples, name), 'utf8'));
 const canonical = [...load('snippets.json'), ...load('maven-snippets.json')];
 const sql = load('sql-snippets.json');
+const tools = load('tool-snippets.json');
 const remaining = load('verification-inventory.json');
 const allowed = new Set(['conceptual','structured-data','navigation','sql-procedure','tool-procedure']);
 const pages = new Map();
@@ -18,6 +19,10 @@ for (const entry of canonical) {
 for (const entry of sql) {
     if (pages.has(entry.page)) throw new Error('Duplicate SQL page: ' + entry.page);
     pages.set(entry.page, 'sql-source');
+}
+for (const entry of tools) {
+    if (pages.has(entry.page)) throw new Error('Duplicate tool page: ' + entry.page);
+    pages.set(entry.page, 'tool-source');
 }
 for (const entry of remaining) {
     if (pages.has(entry.page) || !allowed.has(entry.strategy) ||
@@ -56,9 +61,15 @@ for (const page of actual) {
         const n = entry.snippets.filter(x => ['java','xml'].includes(x.language || 'java')).length;
         if (javaXmlCount !== n) throw new Error('Unregistered Java/XML fence: ' + page);
     } else if (javaXmlCount) throw new Error('Page with unregistered Java/XML: ' + page);
+    const toolEntry = tools.find(x => x.page === page);
+    if (toolEntry) {
+        const actualTools = langs.filter(l => ['json','bash','markdown','powershell'].includes(l)).sort();
+        const expectedTools = toolEntry.snippets.map(x => x.language).sort();
+        if (JSON.stringify(actualTools) !== JSON.stringify(expectedTools)) throw new Error('Unregistered tool fence: ' + page);
+    }
     const sqlEntry = sql.find(x => x.page === page);
     if (sqlEntry && langs.filter(l => l === 'sql').length !== sqlEntry.snippets.length) throw new Error('Unregistered SQL fence: ' + page);
 }
 for (const page of pages.keys()) if (!actual.includes(page)) throw new Error('Missing page: ' + page);
-console.log('Handbook inventory: ' + actual.length + ' pages; ' + canonical.length + ' canonical-source; ' + sql.length + ' sql-source; ' + remaining.length + ' pending-review PASS');
+console.log('Handbook inventory: ' + actual.length + ' pages; ' + canonical.length + ' canonical-source; ' + sql.length + ' sql-source; ' + tools.length + ' tool-source; ' + remaining.length + ' pending-review PASS');
 for (const strategy of allowed) console.log(strategy + ': ' + remaining.filter(x => x.strategy === strategy).length);

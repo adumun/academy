@@ -24,12 +24,6 @@
     "notes": "Trazar pseudocódigo de acumulación y contrastar entradas."
   },
   {
-    "page": "handbook/foundations/json.md",
-    "strategy": "structured-data",
-    "status": "pending-review",
-    "notes": "Dos documentos JSON; parseo y contraste de tipos pendientes."
-  },
-  {
     "page": "handbook/foundations/object-relationships.md",
     "strategy": "conceptual",
     "status": "pending-review",
@@ -100,30 +94,6 @@
     "strategy": "conceptual",
     "status": "pending-review",
     "notes": "Árboles ilustrativos, procedimientos y rutas; revisar alcance por plataforma."
-  },
-  {
-    "page": "handbook/tools/git-branching.md",
-    "strategy": "tool-procedure",
-    "status": "pending-review",
-    "notes": "Ejecutar comandos de inspección en repo Git temporal; revisar diagrama."
-  },
-  {
-    "page": "handbook/tools/git.md",
-    "strategy": "tool-procedure",
-    "status": "pending-review",
-    "notes": "Ejecutar staging, commit y ramas en repo Git temporal; push no incluido."
-  },
-  {
-    "page": "handbook/tools/markdown.md",
-    "strategy": "tool-procedure",
-    "status": "pending-review",
-    "notes": "Fences anidados y renderizador real; revisar estructura, enlaces y presentación."
-  },
-  {
-    "page": "handbook/tools/terminal.md",
-    "strategy": "tool-procedure",
-    "status": "pending-review",
-    "notes": "Bash en directorio temporal; PowerShell requiere entorno correspondiente."
   },
   {
     "page": "handbook/troubleshooting/index.md",

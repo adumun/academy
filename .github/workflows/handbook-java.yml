@@ -10,6 +10,7 @@ on:
       - 'scripts/verify-maven-reports.py'
       - 'scripts/test-jdbc-mariadb.sh'
       - 'scripts/test-handbook-sql.py'
+      - 'scripts/test-handbook-tools.py'
       - '.github/workflows/handbook-java.yml'
       - 'package.json'
   push:
@@ -21,6 +22,7 @@ on:
       - 'scripts/verify-maven-reports.py'
       - 'scripts/test-jdbc-mariadb.sh'
       - 'scripts/test-handbook-sql.py'
+      - 'scripts/test-handbook-tools.py'
       - '.github/workflows/handbook-java.yml'
       - 'package.json'
 permissions:
@@ -49,6 +51,11 @@ jobs:
         run: node scripts/sync-java-snippets.mjs
       - name: Verify canonical SQL synchronization
         run: python3 scripts/test-handbook-sql.py --sync-only
+      - name: Verify published JSON and tool procedures
+        run: |
+          python3 -m venv "$RUNNER_TEMP/academy-tools-venv"
+          "$RUNNER_TEMP/academy-tools-venv/bin/python" -m pip install --disable-pip-version-check mistune==3.2.1
+          "$RUNNER_TEMP/academy-tools-venv/bin/python" scripts/test-handbook-tools.py
       - name: Check Handbook verification inventory
         run: node scripts/check-handbook-java-inventory.mjs
       - name: Test compiler diagnostic parser
