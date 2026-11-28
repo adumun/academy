@@ -396,5 +396,23 @@
         "region": "pair"
       }
     ]
+  },
+  {
+    "page": "handbook/java/jdbc/javafx-integration.md",
+    "snippets": [
+      {
+        "id": "jdbc-fx-view",
+        "file": "maven/jdbc/src/main/resources/view/catalogo-jdbc.fxml",
+        "language": "xml"
+      },
+      {
+        "id": "jdbc-fx-controller",
+        "file": "maven/jdbc/src/main/java/CatalogoJdbcController.java"
+      },
+      {
+        "id": "jdbc-fx-app",
+        "file": "maven/jdbc/src/main/java/CatalogoJdbcApp.java"
+      }
+    ]
   }
 ]

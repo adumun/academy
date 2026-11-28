@@ -123,5 +123,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Run JDBC against disposable MariaDB
-        run: bash scripts/test-jdbc-mariadb.sh
+      - name: Prepare virtual display for JDBC integration
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgtk-3-0t64
+      - name: Run JDBC and JavaFX against disposable MariaDB
+        run: xvfb-run -a bash scripts/test-jdbc-mariadb.sh

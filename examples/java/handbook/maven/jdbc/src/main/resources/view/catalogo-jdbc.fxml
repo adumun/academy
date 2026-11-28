@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="CatalogoJdbcController" spacing="12">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+    <Label text="Catálogo de libros"/>
+    <TextField fx:id="titulo" promptText="Título del libro"/>
+    <HBox spacing="8">
+        <Button fx:id="btnGuardar" text="Guardar" onAction="#guardar"/>
+        <Button fx:id="btnActualizar" text="Actualizar" onAction="#actualizar"/>
+        <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminar"/>
+        <Button fx:id="btnRefrescar" text="Refrescar" onAction="#refrescar"/>
+    </HBox>
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="90"/>
+            <TableColumn fx:id="colTitulo" text="Título" prefWidth="420"/>
+        </columns>
+    </TableView>
+    <Label fx:id="estado" wrapText="true"/>
+</VBox>
