@@ -63,7 +63,9 @@ def call(args, *, data=None, env=None, timeout=45):
 
 def checked(result, label):
     # Never print SQL text, credentials, or raw SHOW GRANTS output.
-    require(result.returncode == 0, f"{label}: exit {result.returncode}")
+    codes = re.findall(r"(?m)^ERROR (\d+) \(([A-Z0-9]+)\)", result.stderr)
+    diagnostic = ", ".join(f"{code}/{state}" for code, state in codes) or "no SQL code"
+    require(result.returncode == 0, f"{label}: exit {result.returncode}; {diagnostic}")
     return result.stdout.strip().splitlines()
 
 
@@ -76,25 +78,30 @@ class Suite:
 
     def client(self, sql, *, database=True, user=False, expected_error=None, wrong_password=False):
         command = ["docker", "exec", "-i"]
-        env = os.environ.copy()
         if user:
-            env["MYSQL_PWD"] = secrets.token_hex(24) if wrong_password else self.password
-            command += ["-e", "MYSQL_PWD", self.container, "mariadb",
-                        "-h", "localhost", "-P", "3306", "-u", "academy_lab"]
+            # Credentials are inherited from the container configuration. Do not
+            # depend on docker exec forwarding a host-side variable by name.
+            # localhost denotes the local socket account in the published SQL.
+            shell = ('MYSQL_PWD="$ACADEMY_SQL_APP_PASSWORD" exec mariadb '
+                     '--protocol=socket -h localhost -P 3306 -u academy_lab "$@"')
+            if wrong_password:
+                shell = ('MYSQL_PWD=invalid-password-for-negative-test exec mariadb '
+                         '--protocol=socket -h localhost -P 3306 -u academy_lab "$@"')
+            command += [self.container, "sh", "-c", shell, "mariadb"]
         else:
             command += [self.container, "sh", "-c",
                         'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb -uroot "$@"', "mariadb"]
         command += ["--batch", "--raw", "--skip-column-names", "--default-character-set=utf8mb4"]
         if database:
             command += ["preparacion_db"]
-        result = call(command, data=sql + "\n", env=env)
+        result = call(command, data=sql + "\n")
         if expected_error is not None:
             # A failed shell, timeout or unrelated SQL error must not pass a negative case.
             codes = re.findall(r"(?m)^ERROR (\d+) \([A-Z0-9]+\)", result.stderr)
             require(result.returncode == 1 and codes == [str(expected_error)],
                     f"Expected SQL error {expected_error}, observed codes {codes}, exit {result.returncode}")
             return []
-        return checked(result, "MariaDB statement")
+        return checked(result, "MariaDB application statement" if user else "MariaDB admin statement")
 
     def run(self, key, **kwargs):
         rows = self.client(self.snippets[key], **kwargs)
@@ -191,6 +198,9 @@ class Suite:
         require(source.count(marker) == 1, "Password placeholder changed")
         self.client(source.replace(marker, self.password), database=False)
         self.executed.add("sql-setup-schema-account")
+        # Isolate authentication from the subsequent published inspection block.
+        self.equal(self.client("SELECT CURRENT_USER();", user=True, database=False),
+                   ["academy_lab@localhost"], "Application account authentication")
         rows = self.run("sql-setup-inspect", user=True)
         require(len(rows) == 4 and rows[:2] == ["preparacion_db", "academy_lab@localhost"],
                 "Unexpected schema, account, grants, or nonempty table")
@@ -225,9 +235,10 @@ def main():
     for line in checked(call(["docker", "image", "inspect", "--format", "{{index .RepoDigests 0}}", IMAGE]),
                         "Record image digest"):
         print(line, flush=True)
-    env = dict(os.environ, MARIADB_ROOT_PASSWORD=root_password)
+    env = dict(os.environ, MARIADB_ROOT_PASSWORD=root_password,
+               ACADEMY_SQL_APP_PASSWORD=app_password)
     checked(call(["docker", "run", "--rm", "-d", "--name", name, "--network", "none",
-                  "-e", "MARIADB_ROOT_PASSWORD", IMAGE], env=env), "Start isolated MariaDB")
+                  "-e", "MARIADB_ROOT_PASSWORD", "-e", "ACADEMY_SQL_APP_PASSWORD", IMAGE], env=env), "Start isolated MariaDB")
     try:
         for _ in range(60):
             if call(["docker", "exec", name, "healthcheck.sh", "--connect", "--innodb_initialized"]).returncode == 0:
