@@ -386,5 +386,15 @@
         "file": "maven/jdbc/src/main/java/LibroDaoMemoria.java"
       }
     ]
+  },
+  {
+    "page": "handbook/java/jdbc/transactions.md",
+    "snippets": [
+      {
+        "id": "jdbc-transaction-pair",
+        "file": "maven/jdbc/src/main/java/TransaccionesDemo.java",
+        "region": "pair"
+      }
+    ]
   }
 ]
