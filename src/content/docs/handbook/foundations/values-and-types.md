@@ -44,7 +44,7 @@ La declaración introduce un identificador (nombre escrito según las reglas del
 | Expresión conceptual | Tipo de valor | Qué expresa |
 |---|---|---|
 | 7 | Entero | Cantidad discreta |
-| 7.5 | Decimal o real aproximado | Magnitud con fracción |
+| 7.5 | Número con fracción (representación según el lenguaje) | Magnitud con fracción |
 | "7" | Texto | Un carácter, no una cantidad |
 | verdadero | Booleano | Resultado lógico |
 
@@ -63,7 +63,11 @@ consultar mediante A → 1
 
 ## Autocomprobación
 
-Distingue declaración, inicialización y asignación en el primer ejemplo. Explica por qué sumar dos cantidades no es lo mismo que unir dos textos, y por qué dos nombres pueden compartir un objeto. Consulta [objetos e identidad](/handbook/foundations/objects/) para profundizar.
+El pseudocódigo muestra una asignación inicial y una reasignación de cantidad; no incluye una declaración de tipo explícita. Distingue estas operaciones y explica cómo se expresaría la declaración en un lenguaje concreto. Explica por qué sumar dos cantidades no es lo mismo que unir dos textos, y por qué dos nombres pueden compartir un objeto. Consulta [objetos e identidad](/handbook/foundations/objects/) para profundizar.
+
+## Comprobación razonada
+
+A y B designan el mismo contador, por eso consultar A devuelve 1 tras incrementar mediante B. Si B designara un contador independiente con el mismo valor inicial, A seguiría en 0. Un nombre no reasignable no necesariamente protege el estado mutable. El texto «7» requiere una conversión válida para interpretarse como número.
 
 ## Conceptos relacionados
 

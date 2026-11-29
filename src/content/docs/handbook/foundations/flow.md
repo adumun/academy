@@ -23,7 +23,7 @@ mostrar total
 
 Con la secuencia 2, -1, 4, el total es 6. El algoritmo utiliza una variable acumuladora, una decisión y una repetición.
 
-Una condición de salida impide repetir indefinidamente. El orden de evaluación importa cuando una operación tiene efectos o necesita que otra condición se cumpla primero.
+Una condición de salida expresa cuándo detenerse; la terminación exige que llegue a cumplirse o se agoten los elementos. El orden de evaluación importa cuando una operación tiene efectos o necesita que otra condición se cumpla primero.
 
 ## Cómo se recorre el algoritmo
 
@@ -45,6 +45,10 @@ Si se conoce la secuencia, recorre sus elementos. Si la cantidad de repeticiones
 ## Autocomprobación
 
 Traza el mismo algoritmo con una secuencia vacía, una de negativos y otra con cero. El cero no satisface la condición «positivo». ¿Qué cambiarías para contar números en vez de sumarlos?
+
+## Comprobación razonada
+
+La secuencia vacía y −2, −1, 0 dejan el total en 0; con 0, 2, 4 resulta 6. En una secuencia finita, cada iteración reduce los elementos pendientes. Para contar positivos se incrementa en uno en vez de sumar el número: con 2, −1, 4 resulta 2, no 6.
 
 ## Conceptos relacionados
 

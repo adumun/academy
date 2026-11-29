@@ -43,7 +43,7 @@ Un **requerimiento** describe el comportamiento esperado, no necesariamente los 
 
 ### Ejemplo razonado: máximo de una secuencia
 
-Entrada: una secuencia no vacía. Salida: su mayor valor. Restricción: si no hay elementos, informar que no hay máximo; no inventar cero.
+Entrada: una secuencia finita de valores comparables, que puede estar vacía. Salida: su mayor valor si existe; de lo contrario, informar ausencia de máximo. No inventar cero.
 
 ```text
 si la secuencia está vacía:
@@ -71,6 +71,10 @@ Una instrucción escrita con sintaxis inválida puede rechazarse antes de ejecut
 ## Autocomprobación
 
 Escribe el algoritmo para encontrar el mínimo y trázalo con 8, 3, 6. ¿Qué ocurre con una secuencia vacía? ¿Qué parte cambia al usar un lenguaje distinto?
+
+## Comprobación razonada
+
+El promedio de exactamente tres mediciones 3, 5, 7 es 5. Para una longitud variable, dividir siempre por tres deja de ser válido. Para el máximo, una secuencia unitaria −5 devuelve −5; una vacía informa ausencia y −5, −2, −8 devuelve −2. La traza es razonamiento, no ejecución.
 
 ## Conceptos relacionados
 

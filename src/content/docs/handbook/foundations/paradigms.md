@@ -29,7 +29,7 @@ Describe el algoritmo para contar valores positivos, primero como instrucciones 
 
 ## Un mismo problema, cuatro enfoques
 
-El objetivo es contar positivos en 2, -1 y 4. Todos los enfoques deben producir 2; cambia la organización del cálculo.
+El objetivo es contar positivos en la secuencia valores = [2, -1, 4]. Todos los enfoques deben producir 2; cambia la organización del cálculo.
 
 ```text
 imperativo:
@@ -54,6 +54,10 @@ Un enfoque declarativo expresaría la selección de valores positivos y su conte
 ## Cómo comparar
 
 Pregúntate quién controla el estado, dónde está la regla, cómo se prueba y qué cambia cuando cambia el requerimiento. Para un cálculo puro, no hace falta inventar una entidad con identidad. Para varios objetos con estado y reglas, encapsular responsabilidades puede reducir errores. La selección es una decisión de diseño, no una competencia entre lenguajes.
+
+## Comprobación razonada
+
+Con una secuencia vacía los cuatro enfoques deben retornar 0; con −2, 0, 3 retornan 1. El cero no es positivo. La versión OO no necesita modificar el registro. La equivalencia exige conservar entradas admitidas, resultados y efectos observables, no solo obtener el mismo número en un caso.
 
 ## Conceptos relacionados
 

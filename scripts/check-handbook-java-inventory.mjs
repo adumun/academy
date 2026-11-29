@@ -9,6 +9,7 @@ const load = name => JSON.parse(readFileSync(join(examples, name), 'utf8'));
 const canonical = [...load('snippets.json'), ...load('maven-snippets.json')];
 const sql = load('sql-snippets.json');
 const tools = load('tool-snippets.json');
+const reviewed = load('editorial-review.json');
 const remaining = load('verification-inventory.json');
 const allowed = new Set(['conceptual','structured-data','navigation','sql-procedure','tool-procedure']);
 const pages = new Map();
@@ -23,6 +24,19 @@ for (const entry of sql) {
 for (const entry of tools) {
     if (pages.has(entry.page)) throw new Error('Duplicate tool page: ' + entry.page);
     pages.set(entry.page, 'tool-source');
+}
+for (const entry of reviewed) {
+    if (pages.has(entry.page) || !['conceptual','navigation'].includes(entry.strategy) ||
+        entry.status !== 'editorial-reviewed' ||
+        !['observation','change','case','expected','limitation'].every(k => typeof entry[k] === 'string' && entry[k].trim())) {
+        throw new Error('Invalid editorial review: ' + entry.page);
+    }
+    const md = readFileSync(join(docs, entry.page), 'utf8');
+    const heading = entry.strategy === 'navigation' ? '## Verificación y alcance' : '## Comprobación razonada';
+    if (!md.includes(heading + '\n\n' + entry.change)) {
+        throw new Error('Editorial review no longer matches published reasoning: ' + entry.page);
+    }
+    pages.set(entry.page, 'editorial-reviewed');
 }
 for (const entry of remaining) {
     if (pages.has(entry.page) || !allowed.has(entry.strategy) ||
@@ -71,5 +85,5 @@ for (const page of actual) {
     if (sqlEntry && langs.filter(l => l === 'sql').length !== sqlEntry.snippets.length) throw new Error('Unregistered SQL fence: ' + page);
 }
 for (const page of pages.keys()) if (!actual.includes(page)) throw new Error('Missing page: ' + page);
-console.log('Handbook inventory: ' + actual.length + ' pages; ' + canonical.length + ' canonical-source; ' + sql.length + ' sql-source; ' + tools.length + ' tool-source; ' + remaining.length + ' pending-review PASS');
+console.log('Handbook inventory: ' + actual.length + ' pages; ' + canonical.length + ' canonical-source; ' + sql.length + ' sql-source; ' + tools.length + ' tool-source; ' + reviewed.length + ' editorial-reviewed; ' + remaining.length + ' pending-review PASS');
 for (const strategy of allowed) console.log(strategy + ': ' + remaining.filter(x => x.strategy === strategy).length);

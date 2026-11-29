@@ -1,0 +1,172 @@
+[
+  {
+    "page": "handbook/architecture/contracts.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Umbral físico y contrato de sustitución insuficientemente explícitos.",
+    "change": "Para el modelo decimal ideal, K = °C + 273,15. Una implementación debe devolver 273,15 K para 0 °C y 0 K para −273,15 °C; debe rechazar −273,16 °C. Si utiliza valores aproximados, el contrato debe definir la tolerancia. Comparar dos implementaciones entre sí no basta: ambas podrían compartir un error.",
+    "case": "0 °C, −273,15 °C, −273,16 °C",
+    "expected": "273,15 K; 0 K; rechazo.",
+    "limitation": "Modelo ideal; no ejecución de una biblioteca concreta."
+  },
+  {
+    "page": "handbook/foundations/boolean-logic.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Tabla de acceso incompleta.",
+    "change": "Para 9, 10, 20 y 21, la condición inclusiva produce falso, verdadero, verdadero y falso; su negación produce lo contrario. XOR devuelve falso para falso/falso y verdadero/verdadero; verdadero en las otras dos combinaciones. Ninguna combinación con identificación inválida permite acceso.",
+    "case": "Ocho combinaciones A/B/C; extremos del rango y XOR.",
+    "expected": "Tres combinaciones de acceso válidas; extremos incluidos; XOR solo con una entrada verdadera.",
+    "limitation": "Lógica clásica bivalente, no NULL SQL ni efectos de evaluación."
+  },
+  {
+    "page": "handbook/foundations/data-structures.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Confusión entre repetir valor y repetir clave.",
+    "change": "Con A → 10 y B → 10, actualizar A a 12 conserva B → 10 y dos claves. Rechazar una clave existente en vez de reemplazarla es otra política. Una cola FIFO con llegadas A, B, A conserva tres ocurrencias y entrega primero A; eliminar duplicados alteraría el requisito.",
+    "case": "Actualizar A; cola A/B/A.",
+    "expected": "Dos claves; cola conserva las tres ocurrencias.",
+    "limitation": "Contrato abstracto, no rendimiento de una implementación."
+  },
+  {
+    "page": "handbook/foundations/flow.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Una condición de salida no garantiza terminación.",
+    "change": "La secuencia vacía y −2, −1, 0 dejan el total en 0; con 0, 2, 4 resulta 6. En una secuencia finita, cada iteración reduce los elementos pendientes. Para contar positivos se incrementa en uno en vez de sumar el número: con 2, −1, 4 resulta 2, no 6.",
+    "case": "Vacío, negativos y cero, 0/2/4; conteo.",
+    "expected": "0, 0, 6; conteo 2.",
+    "limitation": "Traza razonada con entradas finitas."
+  },
+  {
+    "page": "handbook/foundations/object-relationships.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Contrato del sensor no explicita unidad.",
+    "change": "Un consumidor de temperatura Celsius no puede interpretar 20 lux como 20 °C. Uno que registra pares magnitud–unidad sí puede registrar ambos si el contrato común incluye esas propiedades. Una figura tiene un color; cambiarlo no convierte la figura en un subtipo de color.",
+    "case": "20 °C frente a 20 lux; figura y color.",
+    "expected": "No sustituibles para cálculo térmico; compatibles para registro con unidad.",
+    "limitation": "No prescribe clases ni ejecuta despacho."
+  },
+  {
+    "page": "handbook/foundations/objects.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "El dominio numérico del contador no está delimitado.",
+    "change": "Si A y B designan contadores distintos inicialmente en cero, incrementar A deja A = 1 y B = 0. Si C designa el mismo contador que A, consultar C devuelve 1. Con enteros de rango finito también debe definirse qué ocurre al alcanzar el máximo: incrementar no debe producir un estado inválido por desbordamiento.",
+    "case": "Dos objetos y un alias; decremento en cero.",
+    "expected": "A=1, B=0, C=1; rechazo conserva cero.",
+    "limitation": "Pseudocódigo matemático; rango y concurrencia dependen de implementación."
+  },
+  {
+    "page": "handbook/foundations/operations.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Se mezcla precondición del llamador con rechazo garantizado.",
+    "change": "Con números racionales, dividir(6, 3) devuelve 2, dividir(0, 3) devuelve 0 y dividir(6, 0) comunica error. Exigir al llamador un divisor no nulo sería otro contrato. Aquí el rechazo forma parte del comportamiento especificado.",
+    "case": "6/3, 0/3, 6/0.",
+    "expected": "2, 0 y error sin cociente.",
+    "limitation": "Modelo racional; representación y mecanismo de error no prescritos."
+  },
+  {
+    "page": "handbook/foundations/paradigms.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Entrada común implícita y ausencia de casos límite.",
+    "change": "Con una secuencia vacía los cuatro enfoques deben retornar 0; con −2, 0, 3 retornan 1. El cero no es positivo. La versión OO no necesita modificar el registro. La equivalencia exige conservar entradas admitidas, resultados y efectos observables, no solo obtener el mismo número en un caso.",
+    "case": "Vacío y −2/0/3.",
+    "expected": "0 y 1; sin modificar la secuencia.",
+    "limitation": "Comparación conceptual, no benchmark."
+  },
+  {
+    "page": "handbook/foundations/persistence.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Falta contraste de escritura fallida y restauración de respaldo.",
+    "change": "Si se agrega B en memoria y falla el guardado antes del reemplazo del archivo A, no se debe anunciar que B está persistido. Comprueba qué versión quedó realmente almacenada; no todos los fallos dejan intacta A. Restaurar una copia anterior de A puede perder B aunque la recuperación sea válida: registra versión y consecuencia.",
+    "case": "Guardado fallido y restauración de una versión anterior.",
+    "expected": "Comunicar fallo, comprobar almacenamiento y posible pérdida de B.",
+    "limitation": "Modelo de estados; no prueba durabilidad ni recuperación ante caída."
+  },
+  {
+    "page": "handbook/foundations/problem-solving.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Traza inicial ambigua; faltaba intervalo degenerado.",
+    "change": "Con mínimo = máximo = 10 y secuencia 9, 10, 10, 11, el resultado es 2: el intervalo inclusivo admite las dos ocurrencias de 10. Si mínimo = 20 y máximo = 10, se rechaza incluso una secuencia vacía; primero se validan los límites.",
+    "case": "Intervalo [10,10], duplicados; intervalo invertido y vacío.",
+    "expected": "2; rechazo, no 0.",
+    "limitation": "Números comparables y secuencias finitas; no define NaN."
+  },
+  {
+    "page": "handbook/foundations/programming-math.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Cantidad no nula ambiguo respecto a null y cero.",
+    "change": "Para −2 y 2, suma 0, cantidad 2 y promedio 0; sin mediciones no hay promedio. Para 1 y 2, el promedio matemático es 1,5: documenta cómo representar esa fracción. Si la base pasa de 0 a 10, el incremento absoluto es 10, pero la variación relativa a cero no está definida sin una convención.",
+    "case": "−2/2, vacío, 1/2 y base cero.",
+    "expected": "0; ausencia; 1,5; variación relativa indefinida.",
+    "limitation": "Aritmética ideal, no prueba precisión, redondeo ni overflow."
+  },
+  {
+    "page": "handbook/foundations/programs.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Contrato de máximo contradictorio respecto a secuencia vacía.",
+    "change": "El promedio de exactamente tres mediciones 3, 5, 7 es 5. Para una longitud variable, dividir siempre por tres deja de ser válido. Para el máximo, una secuencia unitaria −5 devuelve −5; una vacía informa ausencia y −5, −2, −8 devuelve −2. La traza es razonamiento, no ejecución.",
+    "case": "Promedio de tres valores; máximo unitario, vacío y negativos.",
+    "expected": "5; −5; ausencia; −2.",
+    "limitation": "Pseudocódigo, sin ejecución por runtime."
+  },
+  {
+    "page": "handbook/foundations/testing.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Límite de 100 específico del ejemplo y riesgo de prueba que solo observa mensajes.",
+    "change": "Si una implementación incrementa desde 100 y después comunica rechazo, la prueba debe detectar que dejó el estado en 101 aunque el mensaje sea el esperado. Registra por separado resultados esperado y observado. Una matriz de casos todavía no ejecutada no es evidencia de ejecución.",
+    "case": "Rechazo con estado final 101.",
+    "expected": "FAIL: debía rechazar y conservar 100.",
+    "limitation": "Matriz razonada, no ejecución de un contador concreto."
+  },
+  {
+    "page": "handbook/foundations/values-and-types.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Se pedía reconocer una declaración que el pseudocódigo no mostraba; se mezclaba valor y representación.",
+    "change": "A y B designan el mismo contador, por eso consultar A devuelve 1 tras incrementar mediante B. Si B designara un contador independiente con el mismo valor inicial, A seguiría en 0. Un nombre no reasignable no necesariamente protege el estado mutable. El texto «7» requiere una conversión válida para interpretarse como número.",
+    "case": "Alias frente a objeto independiente; texto «7».",
+    "expected": "A=1 con alias; A=0 con objeto independiente; conversión explícita.",
+    "limitation": "Semántica conceptual, no presupone representación de memoria."
+  },
+  {
+    "page": "handbook/tools/filesystem.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Base de resolución relativa y diferencias entre sistemas poco explícitas.",
+    "change": "Desde proyecto, datos/entrada.txt designa el archivo. Desde proyecto/src, ../datos/entrada.txt y desde proyecto/datos, entrada.txt designan la misma entrada. Un enlace relativo en documentación puede resolverse desde el documento, no desde la terminal. Raíces, separadores y sensibilidad a mayúsculas dependen del sistema y herramienta.",
+    "case": "Tres directorios y rutas.",
+    "expected": "Las tres rutas apuntan a la misma entrada del árbol.",
+    "limitation": "Traza conceptual; no verifica ZIP, permisos, enlaces simbólicos ni Windows."
+  },
+  {
+    "page": "handbook/troubleshooting/index.md",
+    "strategy": "conceptual",
+    "status": "editorial-reviewed",
+    "observation": "Existencia de registro no demuestra escritura actual; falta distinguir autenticación y autorización.",
+    "change": "Un error 1045 durante la conexión orienta a rechazo de autenticación; un 1142 al ejecutar una operación con una sesión válida orienta a autorización. Ninguno demuestra por sí solo una causa única. Si un build falla descargando un plugin, las pruebas posteriores pueden no haberse ejecutado. Registra fase, código, observación y comprobaciones pendientes antes de modificar código.",
+    "case": "Conexión 1045, sentencia 1142, build interrumpido.",
+    "expected": "Distinguir autenticación, autorización y preparación; no declarar pruebas no ejecutadas.",
+    "limitation": "Diagnóstico razonado; no reproduce errores ni certifica depuración manual."
+  },
+  {
+    "page": "handbook/index.md",
+    "strategy": "navigation",
+    "status": "editorial-reviewed",
+    "observation": "Accesos explícitos omitidos y SQL ausente de tabla de selección.",
+    "change": "Las fichas pueden contener fuentes canónicas ejecutadas, datos o procedimientos verificados, o explicaciones revisadas mediante razonamiento. Una salida esperada no equivale a ejecución. Consulta la evidencia del commit cuando corresponda. La validación estructural comprueba rutas, taxonomía y alcanzabilidad desde el índice, no disponibilidad HTTP externa ni presentación visual.",
+    "case": "Desde Handbook: SQL, Optional y referencias JavaFX.",
+    "expected": "Rutas internas alcanzables desde el índice; niveles diferenciados.",
+    "limitation": "Validación estática, no navegación manual ni producción."
+  }
+]

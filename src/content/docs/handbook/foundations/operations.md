@@ -35,9 +35,9 @@ Una firma permite identificar la operación mediante los elementos que establece
 | Parte | Especificación |
 |---|---|
 | Parámetros | dividendo y divisor, números |
-| Precondición | divisor distinto de cero |
-| Resultado | cociente según la representación numérica acordada |
-| Error | informar divisor cero según la política definida |
+| Entrada admitida | dos números; divisor cero se recibe para informar error |
+| Postcondición de éxito | divisor distinto de cero y cociente según la representación numérica acordada |
+| Resultado de error | divisor cero: informar error sin retornar cociente |
 | Efectos | ninguno |
 
 ```text
@@ -51,6 +51,10 @@ No es correcto devolver cero para ocultar el fallo: cero puede ser un resultado 
 ## Autocomprobación
 
 Define el contrato de buscar un elemento por clave. Distingue resultado encontrado, ausencia y fallo de acceso. ¿Qué prueba permitiría verificar que una consulta no modifica la colección?
+
+## Comprobación razonada
+
+Con números racionales, dividir(6, 3) devuelve 2, dividir(0, 3) devuelve 0 y dividir(6, 0) comunica error. Exigir al llamador un divisor no nulo sería otro contrato. Aquí el rechazo forma parte del comportamiento especificado.
 
 ## Conceptos relacionados
 

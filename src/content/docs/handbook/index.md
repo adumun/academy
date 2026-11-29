@@ -16,6 +16,7 @@ Las fichas contienen enlaces dentro de sus explicaciones y conocimientos previos
 | Entender un término o principio sin depender de un lenguaje | Fundamentos |
 | Aprender sintaxis y comportamiento específico de Java | Java |
 | Consultar un método de acceso a datos o un control gráfico | JDBC o JavaFX |
+| Entender relaciones, restricciones o consultas de bases de datos | SQL |
 | Decidir cómo distribuir responsabilidades | Arquitectura |
 | Configurar, construir o diagnosticar un proyecto | Herramientas |
 
@@ -46,6 +47,8 @@ En una ficha de referencia, el diagrama explica una relación, un flujo o un est
 - [Fundamentos Java y POO](/handbook/java/fundamentals/): clases, colecciones, interfaces y excepciones.
 - [JDBC](/handbook/java/jdbc/): conexiones, consultas, mapeo y persistencia.
 - [JavaFX](/handbook/java/javafx/): ciclo de vida, FXML, controles, TableView y validaciones.
+  - [XML y FXML](/handbook/java/javafx/xml-and-fxml/), [filtrar y ordenar tablas](/handbook/java/javafx/table-view-filter-sort/) y [observabilidad de celdas](/handbook/java/javafx/table-view-observability/).
+- [CRUD con JDBC y DAO](/handbook/java/jdbc/crud/) y [JavaFX integrado con MariaDB](/handbook/java/jdbc/javafx-integration/).
 
 ### Fundamentos específicos de Java
 
@@ -77,7 +80,8 @@ Si necesitas partir desde el significado de los términos, estas fichas explican
 - [Scanner y consola](/handbook/java/scanner/)
 
 - [Archivos: Path y Files](/handbook/java/files/)
-- [Streams](/handbook/java/streams/)
+- [Streams](/handbook/java/streams/) y [Optional](/handbook/java/optional/)
+- [Fechas y horas](/handbook/java/dates/)
 - [Serialización JSON: Jackson y Gson](/handbook/java/json-serialization/)
 - [JUnit](/handbook/java/junit/)
 
@@ -88,6 +92,8 @@ Si necesitas partir desde el significado de los términos, estas fichas explican
 
 - [SQL y CRUD](/handbook/sql/): esquema, tipos, restricciones y operaciones.
 - [MVC y DAO](/handbook/architecture/): responsabilidades, contratos y acceso a datos.
+- [Observer](/handbook/architecture/observer/): notificaciones entre componentes.
+- [Consultas SQL](/handbook/sql/queries/) y [restricciones y escrituras](/handbook/sql/constraints-and-writes/).
 
 ## Herramientas y diagnóstico
 
@@ -104,6 +110,10 @@ Si necesitas partir desde el significado de los términos, estas fichas explican
 ## Cómo utilizar cada ficha
 
 Consulta el propósito, [contrato](/handbook/architecture/contracts/) (entradas, resultados y reglas), ejemplo, diagnóstico y prueba observable. Una ficha canónica es la explicación principal de un concepto; las demás páginas pueden resumirlo y enlazarla. En los enlaces dentro del texto se explican términos que podrían ser nuevos, sin obligarte a seguir una ruta completa. Los fragmentos indican su contexto; no todos son programas independientes. Las referencias oficiales permiten profundizar. Las actividades prácticas se desarrollan en Academic Labs.
+
+## Verificación y alcance
+
+Las fichas pueden contener fuentes canónicas ejecutadas, datos o procedimientos verificados, o explicaciones revisadas mediante razonamiento. Una salida esperada no equivale a ejecución. Consulta la evidencia del commit cuando corresponda. La validación estructural comprueba rutas, taxonomía y alcanzabilidad desde el índice, no disponibilidad HTTP externa ni presentación visual.
 
 ## Conceptos relacionados
 

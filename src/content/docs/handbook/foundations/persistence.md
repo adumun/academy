@@ -41,11 +41,15 @@ La persistencia es una propiedad del almacenamiento y del procedimiento que lo u
 | Editar externamente a C | A, B | C |
 | Reiniciar y leer correctamente | C | C |
 
-Esta traza supone que no hay sincronización automática. Si se encuentra corrupción, no es correcto reconstruir una colección vacía y anunciar éxito. Conserva evidencia y aplica la política explícita de recuperación. Un respaldo puede ser anterior al estado actual y necesita validación antes de restaurar.
+Esta traza supone que no hay sincronización automática. Si se encuentra corrupción, no es correcto reconstruir una colección vacía y anunciar éxito. Un estado vacío válido es distinto de un fallo de lectura o validación. Conserva evidencia y aplica la política explícita de recuperación. Un respaldo puede ser anterior al estado actual y necesita validación antes de restaurar.
 
 ## Diseñar un contrato de guardado
 
 Especifica cuándo se considera exitoso, qué ocurre si falla escritura o validación, quién coordina accesos concurrentes y qué se observa al reiniciar. No asumas que reemplazar un archivo de forma atómica es equivalente a garantizar durabilidad o coordinar varios procesos.
+
+## Comprobación razonada
+
+Si se agrega B en memoria y falla el guardado antes del reemplazo del archivo A, no se debe anunciar que B está persistido. Comprueba qué versión quedó realmente almacenada; no todos los fallos dejan intacta A. Restaurar una copia anterior de A puede perder B aunque la recuperación sea válida: registra versión y consecuencia.
 
 ## Conceptos relacionados
 

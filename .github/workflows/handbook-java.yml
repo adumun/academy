@@ -11,6 +11,9 @@ on:
       - 'scripts/test-jdbc-mariadb.sh'
       - 'scripts/test-handbook-sql.py'
       - 'scripts/test-handbook-tools.py'
+      - 'scripts/check-handbook-navigation.mjs'
+      - 'scripts/validate-content.mjs'
+      - 'scripts/*taxonomy*.mjs'
       - '.github/workflows/handbook-java.yml'
       - 'package.json'
   push:
@@ -23,6 +26,9 @@ on:
       - 'scripts/test-jdbc-mariadb.sh'
       - 'scripts/test-handbook-sql.py'
       - 'scripts/test-handbook-tools.py'
+      - 'scripts/check-handbook-navigation.mjs'
+      - 'scripts/validate-content.mjs'
+      - 'scripts/*taxonomy*.mjs'
       - '.github/workflows/handbook-java.yml'
       - 'package.json'
 permissions:
@@ -58,6 +64,12 @@ jobs:
           "$RUNNER_TEMP/academy-tools-venv/bin/python" scripts/test-handbook-tools.py
       - name: Check Handbook verification inventory
         run: node scripts/check-handbook-java-inventory.mjs
+      - name: Verify content, taxonomy and Handbook navigation
+        run: |
+          npm run test:taxonomy
+          npm run validate:content
+          npm run validate:taxonomy
+          node scripts/check-handbook-navigation.mjs
       - name: Test compiler diagnostic parser
         run: node --test scripts/test-java-compiler-diagnostics.mjs
       - name: Compile and execute canonical sources
