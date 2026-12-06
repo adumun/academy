@@ -1,26 +1,76 @@
 ---
 title: "ADÜMÜN Academy"
-description: "Biblioteca pública de conocimiento técnico y rutas de aprendizaje."
+description: "Aprende construyendo. Avanza demostrando. Conocimiento, práctica y proyectos para desarrollar tus capacidades."
+template: splash
+hero:
+  title: "Aprende construyendo. Avanza demostrando."
+  tagline: "Explora conocimientos, practica con laboratorios y construye soluciones. Comienza por lo que necesitas."
+  actions:
+    - text: Explorar rutas de aprendizaje
+      link: /paths/software-developer/
+      icon: right-arrow
+    - text: Consultar el Handbook
+      link: /handbook/
+      variant: secondary
 ---
 
-Academy es un espacio de consulta y aprendizaje técnico. El contenido se organiza por conocimiento reutilizable; las rutas agrupan referencias según una necesidad formativa. No requiere cuenta ni almacena progreso individual.
+<span class="academy-home-marker" hidden></span>
 
-## ¿Qué necesitas hoy?
+## ¿Qué quieres hacer hoy?
 
-| Si quieres... | Visita |
-| --- | --- |
-| Consultar un concepto, método o error | [Handbook](/handbook/) |
-| Preparar persistencia y JavaFX para POO | [Ruta DSY1102](/paths/dsy1102/) |
-| Explorar fundamentos de desarrollo | [Software Developer](/paths/software-developer/) |
-| Integrar conocimientos en una solución completa | [Projects](/projects/) |
-| Resolver un ejercicio | [Academic Labs](https://academic-labs.adumun.cl/) |
+Una sola Academy, distintas formas de desarrollar tus capacidades.
 
-## Primer conjunto de conocimientos
+<div class="academy-home-intents">
 
-Comienza por [los fundamentos independientes del lenguaje](/handbook/foundations/programs/) si necesitas comprender programas, variables, tipos, objetos y operaciones. Puedes consultar directamente las tecnologías cuando ya conoces esos conceptos.
+- **Aprender** · Disponible  
+  Organiza tu estudio con conocimientos y prácticas recomendadas.  
+  [Explorar Software Developer](/paths/software-developer/)
+- **Consultar** · Disponible  
+  Fundamentos, referencias y guías técnicas independientes de sus aplicaciones.  
+  [Abrir Handbook](/handbook/)
+- **Practicar** · Disponible  
+  Resuelve ejercicios, simulaciones y actividades de Academic Labs.  
+  [Explorar Academic Labs](https://academic-labs.adumun.cl/)
+- **Construir** · Disponible  
+  Aplica conocimientos en soluciones integradoras con incrementos verificables.  
+  [Explorar Projects](/projects/)
+- **Demostrar** · En desarrollo  
+  La futura evaluación de suficiencia (Skip Learning) permitirá demostrar conocimientos previos sin repetir contenido. Hoy puedes realizar las prácticas y comprobar sus resultados.  
+  [Practicar y comprobar](https://academic-labs.adumun.cl/)
+- **Certificar** · En diseño  
+  Trabajamos en credenciales verificables y reconocimiento institucional. No ofrecemos todavía certificaciones profesionales ni convalidaciones.
 
-[Java 21](/handbook/java/programming/) es el lenguaje y entorno de partida; [SQL relacional](/handbook/sql/relational-model/) permite trabajar con datos persistentes; [JDBC](/handbook/java/jdbc/) conecta Java con la base de datos; [JavaFX](/handbook/java/javafx/) construye interfaces gráficas; [Maven](/handbook/tools/maven/) automatiza la construcción del proyecto; [MVC/DAO](/handbook/architecture/) organiza responsabilidades. Las páginas incluyen ejemplos, referencias de API y diagnóstico. El sitio se ampliará por incrementos revisados, sin prometer un catálogo completo de todas las tecnologías.
+</div>
 
-## Cómo se relacionan los recursos
+## Elige tu próximo objetivo
 
-Academy explica y organiza el conocimiento; Academic Labs permite practicarlo. Las evaluaciones institucionales siguen las instrucciones del docente y de su plataforma oficial.
+<div class="academy-home-paths">
+
+- **Software Developer**  
+  Explora fundamentos de programación, Java, datos y arquitectura con la [ruta transversal de consulta](/paths/software-developer/).
+- **Desarrollo orientado a objetos**  
+  Integra JavaFX y persistencia relacional con la [ruta DSY1102](/paths/dsy1102/). Es un recurso de estudio, no una evaluación institucional.
+- **Fundamentos de programación**  
+  Comprende conceptos independientes del lenguaje en [programas y fundamentos](/handbook/foundations/programs/).
+
+</div>
+
+## Construye soluciones completas
+
+<div class="academy-home-projects">
+
+- **[PetCare](/projects/petcare/)** · Evoluciona un sistema de mascotas desde consola hasta una interfaz gráfica.
+- **[MediaHub](/projects/mediahub/)** · Integra orientación a objetos en una biblioteca multimedia.
+- **[Cápsula del Tiempo FX](/projects/time-capsule-fx/)** · Construye una aplicación JavaFX con persistencia.
+
+</div>
+
+## Explora el conocimiento por tecnología
+
+[Java 21](/handbook/java/programming/) · [SQL relacional](/handbook/sql/relational-model/) · [JDBC](/handbook/java/jdbc/) · [JavaFX](/handbook/java/javafx/) · [Maven](/handbook/tools/maven/) · [Arquitectura MVC/DAO](/handbook/architecture/)
+
+## Aprende primero
+
+El Handbook, las rutas de consulta, los proyectos y los laboratorios públicos actuales permanecen abiertos. Estamos desarrollando cápsulas interactivas, evaluación continua y la posibilidad de reconocer lo que ya sabes. No necesitas una cuenta para consultar estos recursos. Esta versión no registra progreso, no cobra ni emite certificaciones.
+
+Las evaluaciones institucionales siguen las instrucciones del docente y de su plataforma oficial.

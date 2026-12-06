@@ -1,0 +1,58 @@
+name: Academy portal preview
+
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'astro.config.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/academy-portal-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: academy-portal-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Record toolchain and require committed lockfile
+        run: |
+          node --version
+          npm --version
+          test -f package-lock.json
+      - name: Install and build with existing editorial gates
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Check generated landing and resource routes
+        run: node scripts/check-portal-preview.mjs
+      - name: Verify actual rendered portal in browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/academy-browser"
+          "$RUNNER_TEMP/academy-browser/bin/python" -m pip install --disable-pip-version-check playwright==1.51.0
+          "$RUNNER_TEMP/academy-browser/bin/python" scripts/check-portal-browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academy-preview
+          path: |
+            dist/
+            package-lock.json
+            portal-qa/
+          retention-days: 7
