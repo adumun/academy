@@ -32,13 +32,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Record toolchain and resolve candidate lockfile
+      - name: Record toolchain and require committed lockfile
         run: |
           node --version
           npm --version
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          fi
+          test -f package-lock.json
       - name: Install and build with existing editorial gates
         run: |
           npm ci --no-audit --no-fund
