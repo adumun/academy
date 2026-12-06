@@ -1,0 +1,484 @@
+[
+  {
+    "page": "handbook/java/json-serialization.md",
+    "snippets": [
+      {
+        "id": "jackson-typed-list",
+        "file": "maven/json-junit/src/main/java/DemoJackson.java"
+      },
+      {
+        "id": "gson-typed-list",
+        "file": "maven/json-junit/src/main/java/DemoGson.java"
+      },
+      {
+        "id": "jackson-pom-dependency",
+        "file": "maven/json-junit/pom.xml",
+        "language": "xml",
+        "region": "jackson-dependency"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/junit.md",
+    "snippets": [
+      {
+        "id": "rango-source",
+        "file": "maven/json-junit/src/main/java/Rango.java"
+      },
+      {
+        "id": "rango-junit",
+        "file": "maven/json-junit/src/test/java/RangoTest.java"
+      },
+      {
+        "id": "junit-pom-dependency",
+        "file": "maven/json-junit/pom.xml",
+        "language": "xml",
+        "region": "junit-dependency"
+      },
+      {
+        "id": "junit-pom-surefire",
+        "file": "maven/json-junit/pom.xml",
+        "language": "xml",
+        "region": "surefire-plugin"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/index.md",
+    "snippets": [
+      {
+        "id": "fx-window",
+        "file": "maven/javafx/src/main/java/app/Main.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/events.md",
+    "snippets": [
+      {
+        "id": "fx-button-action",
+        "file": "maven/javafx/src/main/java/EventosFragmentos.java",
+        "region": "action"
+      },
+      {
+        "id": "fx-text-listener",
+        "file": "maven/javafx/src/main/java/EventosFragmentos.java",
+        "region": "listener"
+      },
+      {
+        "id": "fx-row-listener",
+        "file": "maven/javafx/src/main/java/EventosFragmentos.java",
+        "region": "selection"
+      },
+      {
+        "id": "fx-events-demo",
+        "file": "maven/javafx/src/main/java/EventosDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/observable-list.md",
+    "snippets": [
+      {
+        "id": "fx-observable-demo",
+        "file": "maven/javafx/src/main/java/ListaObservableDemo.java"
+      },
+      {
+        "id": "fx-list-source",
+        "file": "maven/javafx/src/main/java/ListaFuente.java",
+        "region": "source"
+      },
+      {
+        "id": "fx-list-alias",
+        "file": "maven/javafx/src/main/java/ListaFuente.java",
+        "region": "alias"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/properties-and-binding.md",
+    "snippets": [
+      {
+        "id": "fx-binding-demo",
+        "file": "maven/javafx/src/main/java/BindingDemo.java"
+      },
+      {
+        "id": "fx-form-binding",
+        "file": "maven/javafx/src/main/java/BindingFragmentos.java",
+        "region": "form"
+      },
+      {
+        "id": "fx-derived-binding",
+        "file": "maven/javafx/src/main/java/BindingFragmentos.java",
+        "region": "total"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/table-view-filter-sort.md",
+    "snippets": [
+      {
+        "id": "fx-filter-sort",
+        "file": "maven/javafx/src/main/java/catalogo/Main.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/table-view-observability.md",
+    "snippets": [
+      {
+        "id": "fx-observable-book",
+        "file": "maven/javafx/src/main/java/LibroObservable.java"
+      },
+      {
+        "id": "fx-observable-cell",
+        "file": "maven/javafx/src/main/java/ColumnaObservable.java",
+        "region": "cell"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/fxml-controller.md",
+    "snippets": [
+      {
+        "id": "fx-book-fxml",
+        "file": "maven/javafx/src/main/resources/view/libro.fxml",
+        "language": "xml"
+      },
+      {
+        "id": "fx-book-controller",
+        "file": "maven/javafx/src/main/java/controller/LibroController.java"
+      },
+      {
+        "id": "fx-fxml-loader",
+        "file": "maven/javafx/src/main/java/VentanaLibro.java",
+        "region": "loader"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/scene-builder.md",
+    "snippets": [
+      {
+        "id": "fx-form-fxml",
+        "file": "maven/javafx/src/main/resources/view/form.fxml",
+        "language": "xml"
+      },
+      {
+        "id": "fx-form-controller",
+        "file": "maven/javafx/src/main/java/app/FormController.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/navigation.md",
+    "snippets": [
+      {
+        "id": "fx-navigation",
+        "file": "maven/javafx/src/main/java/navegacion/NavegacionDemo.java",
+        "region": "navigation"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/controls.md",
+    "snippets": [
+      {
+        "id": "fx-control-combo",
+        "file": "maven/javafx/src/main/java/ControlesDemo.java",
+        "region": "combo"
+      },
+      {
+        "id": "fx-control-date",
+        "file": "maven/javafx/src/main/java/ControlesDemo.java",
+        "region": "date"
+      },
+      {
+        "id": "fx-control-quantity",
+        "file": "maven/javafx/src/main/java/ControlesDemo.java",
+        "region": "quantity"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/table-view.md",
+    "snippets": [
+      {
+        "id": "fx-table-fxml",
+        "file": "maven/javafx/src/main/resources/view/tabla.fxml",
+        "language": "xml"
+      },
+      {
+        "id": "fx-table-controller",
+        "file": "maven/javafx/src/main/java/TablaLibrosDemo.java",
+        "region": "controller"
+      },
+      {
+        "id": "fx-table-alternative",
+        "file": "maven/javafx/src/main/java/TablaLibrosDemo.java",
+        "region": "alternative"
+      },
+      {
+        "id": "fx-table-select",
+        "file": "maven/javafx/src/main/java/TablaLibrosDemo.java",
+        "region": "select"
+      },
+      {
+        "id": "fx-table-columns",
+        "file": "maven/javafx/src/main/java/TablaLibrosDemo.java",
+        "region": "columns"
+      },
+      {
+        "id": "fx-table-multiple",
+        "file": "maven/javafx/src/main/java/TablaLibrosDemo.java",
+        "region": "multiple"
+      },
+      {
+        "id": "fx-table-listener",
+        "file": "maven/javafx/src/main/java/TablaLibrosDemo.java",
+        "region": "listener"
+      },
+      {
+        "id": "fx-table-cell",
+        "file": "maven/javafx/src/main/java/TablaLibrosDemo.java",
+        "region": "cell"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/validation.md",
+    "snippets": [
+      {
+        "id": "fx-validation-title",
+        "file": "maven/javafx/src/main/java/ValidacionDemo.java",
+        "region": "title"
+      },
+      {
+        "id": "fx-validation-save",
+        "file": "maven/javafx/src/main/java/ValidacionDemo.java",
+        "region": "save"
+      },
+      {
+        "id": "fx-validation-confirm",
+        "file": "maven/javafx/src/main/java/AlertasDemo.java",
+        "region": "confirm"
+      },
+      {
+        "id": "fx-validation-error",
+        "file": "maven/javafx/src/main/java/AlertasDemo.java",
+        "region": "error"
+      },
+      {
+        "id": "fx-validation-quantity",
+        "file": "maven/javafx/src/main/java/ValidacionDemo.java",
+        "region": "quantity"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/javafx/xml-and-fxml.md",
+    "snippets": [
+      {
+        "id": "fx-xml-book",
+        "file": "maven/javafx/src/main/resources/view/libro.xml",
+        "language": "xml"
+      },
+      {
+        "id": "fx-xml-button",
+        "file": "maven/javafx/src/main/resources/view/guardar.fxml",
+        "language": "xml"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/jdbc/connection.md",
+    "snippets": [
+      {
+        "id": "jdbc-database-connection",
+        "file": "maven/jdbc/src/main/java/database/DatabaseConnection.java"
+      },
+      {
+        "id": "jdbc-test-connection",
+        "file": "maven/jdbc/src/main/java/app/TestConnection.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/jdbc/prepared-statement.md",
+    "snippets": [
+      {
+        "id": "jdbc-ps-find",
+        "file": "maven/jdbc/src/main/java/SentenciasDemo.java",
+        "region": "find"
+      },
+      {
+        "id": "jdbc-ps-update",
+        "file": "maven/jdbc/src/main/java/SentenciasDemo.java",
+        "region": "update"
+      },
+      {
+        "id": "jdbc-ps-date",
+        "file": "maven/jdbc/src/main/java/SentenciasDemo.java",
+        "region": "date"
+      },
+      {
+        "id": "jdbc-ps-keys",
+        "file": "maven/jdbc/src/main/java/SentenciasDemo.java",
+        "region": "keys"
+      },
+      {
+        "id": "jdbc-ps-read",
+        "file": "maven/jdbc/src/main/java/SentenciasDemo.java",
+        "region": "read"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/jdbc/result-set.md",
+    "snippets": [
+      {
+        "id": "jdbc-rs-map",
+        "file": "maven/jdbc/src/main/java/MapeoDemo.java",
+        "region": "map"
+      },
+      {
+        "id": "jdbc-rs-separate",
+        "file": "maven/jdbc/src/main/java/MapeoDemo.java",
+        "region": "separate"
+      },
+      {
+        "id": "jdbc-rs-null",
+        "file": "maven/jdbc/src/main/java/MapeoDemo.java",
+        "region": "nullable"
+      },
+      {
+        "id": "jdbc-rs-memory",
+        "file": "maven/jdbc/src/main/java/CursorDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/jdbc/crud.md",
+    "snippets": [
+      {
+        "id": "jdbc-crud-insert",
+        "file": "maven/jdbc/src/main/java/LibroDaoMySql.java",
+        "region": "insert"
+      },
+      {
+        "id": "jdbc-crud-list",
+        "file": "maven/jdbc/src/main/java/LibroDaoMySql.java",
+        "region": "list"
+      },
+      {
+        "id": "jdbc-crud-update",
+        "file": "maven/jdbc/src/main/java/LibroDaoMySql.java",
+        "region": "update"
+      },
+      {
+        "id": "jdbc-crud-delete",
+        "file": "maven/jdbc/src/main/java/LibroDaoMySql.java",
+        "region": "delete"
+      }
+    ]
+  },
+  {
+    "page": "handbook/architecture/index.md",
+    "snippets": [
+      {
+        "id": "dao-contract",
+        "file": "maven/jdbc/src/main/java/LibroDao.java"
+      },
+      {
+        "id": "dao-jdbc-list",
+        "file": "maven/jdbc/src/main/java/LibroDaoMySql.java",
+        "region": "list"
+      },
+      {
+        "id": "dao-controller-read",
+        "file": "maven/javafx/src/main/java/TablaLibrosDemo.java",
+        "region": "controller"
+      },
+      {
+        "id": "dao-memory",
+        "file": "maven/jdbc/src/main/java/LibroDaoMemoria.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/jdbc/transactions.md",
+    "snippets": [
+      {
+        "id": "jdbc-transaction-pair",
+        "file": "maven/jdbc/src/main/java/TransaccionesDemo.java",
+        "region": "pair"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/jdbc/javafx-integration.md",
+    "snippets": [
+      {
+        "id": "jdbc-fx-view",
+        "file": "maven/jdbc/src/main/resources/view/catalogo-jdbc.fxml",
+        "language": "xml"
+      },
+      {
+        "id": "jdbc-fx-controller",
+        "file": "maven/jdbc/src/main/java/CatalogoJdbcController.java"
+      },
+      {
+        "id": "jdbc-fx-app",
+        "file": "maven/jdbc/src/main/java/CatalogoJdbcApp.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/jdbc/index.md",
+    "snippets": [
+      {
+        "id": "jdbc-index-list",
+        "file": "maven/jdbc/src/main/java/LibroDaoMySql.java",
+        "region": "list"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/fundamentals.md",
+    "snippets": [
+      {
+        "id": "persistence-fundamentals-model",
+        "file": "maven/jdbc/src/main/java/Libro.java"
+      },
+      {
+        "id": "persistence-fundamentals-collection",
+        "file": "maven/jdbc/src/main/java/PersistenciaFundamentosDemo.java",
+        "region": "collection"
+      },
+      {
+        "id": "persistence-fundamentals-contract",
+        "file": "maven/jdbc/src/main/java/LibroDao.java"
+      },
+      {
+        "id": "persistence-fundamentals-composition",
+        "file": "maven/jdbc/src/main/java/PersistenciaFundamentosDemo.java",
+        "region": "composition"
+      },
+      {
+        "id": "persistence-fundamentals-consumer",
+        "file": "maven/jdbc/src/main/java/PersistenciaFundamentosDemo.java",
+        "region": "consumer"
+      }
+    ]
+  },
+  {
+    "page": "handbook/tools/maven/index.md",
+    "snippets": [
+      {
+        "id": "maven-reference-jdbc-pom",
+        "file": "maven/jdbc/pom.xml",
+        "language": "xml"
+      }
+    ]
+  }
+]

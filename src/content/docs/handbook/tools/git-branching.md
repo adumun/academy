@@ -43,6 +43,7 @@ Un Pull Request propone integrar cambios y permite revisión; no equivale a ejec
 
 En tu repositorio de práctica ejecuta:
 
+<!-- tool-example:git-branch-inspection -->
 ```bash
 git log --oneline --graph --all
 git branch
@@ -62,3 +63,7 @@ Identifica el commit actual, las ramas y sus divergencias. No fusiones una rama 
 ## Procedencia didáctica
 
 Adaptación original de [material docente](https://github.com/cmartinezs/DSY1102-DESARROLLO-ORIENTADO-OBJETOS-2026-2/blob/a28dbca877a9ef6e0105777cae48ba4fa252f10c/docs/extras/gitflow/README.md), versión fija; los ejemplos son independientes.
+
+## Verificación reproducible
+
+Los bloques se registran en `examples/java/handbook/tool-snippets.json`. El gate `python3 scripts/test-handbook-tools.py` compara los ejemplos con sus fuentes y verifica su comportamiento. Consulta CI del commit. Los comandos locales se ejecutan en un repositorio temporal con configuración aislada, sin remotos. No se certifican GitHub ni Pull Requests.

@@ -16,6 +16,7 @@ Si luego implementas el mapeo en Java, consulta [clases y objetos](/handbook/jav
 
 SELECT produce un resultado de [filas y columnas](/handbook/sql/relational-model/); en una consulta ordinaria de lectura no modifica los datos. Una condición es una expresión lógica que evalúa qué filas cumplen una regla; SQL admite TRUE, FALSE y UNKNOWN (por ejemplo, al comparar con NULL), a diferencia de los [booleanos Java](/handbook/java/expressions/) de dos valores. La proyección elige columnas, WHERE filtra filas y ORDER BY determina el orden. La consulta no es una colección Java hasta que se transforma mediante [ResultSet](/handbook/java/jdbc/result-set/).
 
+<!-- sql-example:sql-query-filter -->
 ```sql
 SELECT id, titulo
 FROM libro
@@ -45,6 +46,7 @@ Una comparación con NULL mediante = produce UNKNOWN, no TRUE. WHERE conserva so
 
 Ejemplo autónomo en un esquema de práctica: crea una tabla prestamo que referencia libro.
 
+<!-- sql-example:sql-query-inner-join -->
 ```sql
 CREATE TABLE prestamo (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -57,13 +59,14 @@ SELECT l.id, l.titulo, p.fecha
 FROM libro AS l
 INNER JOIN prestamo AS p
     ON p.libro_id = l.id
-ORDER BY l.id;
+ORDER BY l.id, p.id;
 ```
 
-JOIN combina filas de dos orígenes de datos según una condición de unión. La cardinalidad describe cuántas filas de un origen pueden relacionarse con una fila del otro. INNER JOIN devuelve coincidencias; LEFT JOIN conserva las filas de la tabla izquierda incluso sin coincidencia (las columnas derechas pueden quedar NULL). Si existen varios préstamos por libro, la consulta puede devolver varias filas del mismo libro: no es automáticamente un error.
+JOIN combina filas de dos orígenes de datos según una condición de unión. La cardinalidad describe cuántas filas de un origen pueden relacionarse con una fila del otro. INNER JOIN devuelve coincidencias; LEFT JOIN conserva las filas de la tabla izquierda incluso sin coincidencia (las columnas derechas pueden quedar NULL). Si existen varios préstamos por libro, la consulta puede devolver varias filas del mismo libro: no es automáticamente un error. El ID del préstamo desempata el orden de las coincidencias.
 
 ## Agregar y contar · complementario
 
+<!-- sql-example:sql-query-aggregate -->
 ```sql
 SELECT l.id, l.titulo, COUNT(p.id) AS cantidad
 FROM libro AS l
@@ -109,7 +112,7 @@ No uses DISTINCT como solución automática a una unión mal definida. Primero e
 
 ## Autocomprobación
 
-Prueba la consulta de agregación con esos datos en un esquema desechable. Explica por qué WHERE filtra antes de agrupar en el modelo lógico y HAVING permite filtrar grupos. Agrega un segundo criterio ORDER BY para desempatar. No se declara ejecutado en MariaDB durante esta revisión.
+Prueba la consulta de agregación con esos datos en un esquema desechable. Explica por qué WHERE filtra antes de agrupar en el modelo lógico y HAVING permite filtrar grupos. Agrega un segundo criterio ORDER BY para desempatar. El gate SQL del repositorio ejecuta estos bloques con datos controlados y contrasta cardinalidad, orden y agregación; consulta el resultado de CI del commit utilizado.
 
 ## Conceptos relacionados
 
@@ -123,3 +126,7 @@ Prueba la consulta de agregación con esos datos en un esquema desechable. Expli
 - [SELECT en MariaDB](https://mariadb.com/kb/en/select/)
 - [JOIN syntax](https://mariadb.com/kb/en/join-syntax/)
 - [NULL values](https://mariadb.com/kb/en/null-values/)
+
+## Verificación reproducible de los ejemplos SQL
+
+Los bloques SQL de esta ficha están registrados en `examples/java/handbook/sql-snippets.json` y sincronizados con archivos SQL. El gate `python3 scripts/test-handbook-sql.py` arranca un contenedor MariaDB desechable sin publicar puertos y compara resultados y errores del cliente real. Ejecuta desde la raíz del repositorio con Python 3 y Docker; nunca sobre un servidor existente. Consulta los resultados de CI del commit para confirmar el PASS. Los datos de preparación y las consultas de comprobación complementan los bloques publicados; no constituyen ejemplos alternativos.

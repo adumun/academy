@@ -1,0 +1,6 @@
+{
+  "mediciones": [
+    {"sensor": "A", "valor": 21},
+    {"sensor": "B", "valor": null}
+  ]
+}

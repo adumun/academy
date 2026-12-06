@@ -1,0 +1,391 @@
+[
+  {
+    "directory": "methods",
+    "runs": [
+      {
+        "className": "MethodsTest",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "directory": "variables",
+    "runs": [
+      {
+        "className": "VariablesDemo",
+        "expected": "5"
+      },
+      {
+        "className": "VariablesFragmentsTest",
+        "expected": "AB\nVariables fragments PASS"
+      }
+    ]
+  },
+  {
+    "directory": "types",
+    "runs": [
+      {
+        "className": "TiposDemo",
+        "expected": "12\n2.5\n2"
+      },
+      {
+        "className": "TypesFragmentsTest",
+        "expected": "2\n2.5\n2.0\n-2\n-126\nTypes fragments PASS"
+      }
+    ]
+  },
+  {
+    "directory": "expressions",
+    "runs": [
+      {
+        "className": "CortocircuitoDemo",
+        "expected": "false\ntrue\nEvaluado\ntrue"
+      },
+      {
+        "className": "ExpressionsFragmentsTest",
+        "expected": "Expressions fragments PASS"
+      }
+    ]
+  },
+  {
+    "directory": "control-flow",
+    "runs": [
+      {
+        "className": "FlujoDemo",
+        "expected": "Java\nSQL\n2"
+      },
+      {
+        "className": "BusquedaDemo",
+        "expected": "2\n-1\n-1"
+      },
+      {
+        "className": "ControlFlowFragmentsTest",
+        "expected": "Cantidad inválida\nCantidad inválida\nCantidad aceptada\nControlFlow fragments PASS"
+      }
+    ]
+  },
+  {
+    "directory": "references",
+    "runs": [
+      {
+        "className": "ReferenciasDemo",
+        "expected": "Sin título"
+      },
+      {
+        "className": "AliasDemo",
+        "expected": "AB\nAB\ntrue"
+      },
+      {
+        "className": "ReferencesFragmentsTest",
+        "expected": "JavaFX\nReferences fragments PASS"
+      }
+    ]
+  },
+  {
+    "directory": "classes-and-objects",
+    "runs": [
+      {
+        "className": "Libro",
+        "expected": "Java\nSQL"
+      },
+      {
+        "className": "ContadorValidoDemo",
+        "expected": "1\n0\nfalse\n0"
+      },
+      {
+        "className": "ObjectsTest",
+        "expected": "true\nfalse\nObjects PASS"
+      }
+    ]
+  },
+  {
+    "directory": "constructors",
+    "runs": [
+      {
+        "className": "ConstructorDemo",
+        "expected": "10\n5\nRechazado"
+      },
+      {
+        "className": "ConstructorsTest",
+        "expected": "Constructors PASS"
+      }
+    ]
+  },
+  {
+    "directory": "composition",
+    "runs": [
+      {
+        "className": "ComposicionDemo",
+        "expected": "Centro: 0,0"
+      },
+      {
+        "className": "CompositionTest",
+        "expected": "Composition PASS"
+      }
+    ]
+  },
+  {
+    "directory": "inheritance",
+    "runs": [
+      {
+        "className": "HerenciaDemo",
+        "expected": "Normal\nCritico"
+      },
+      {
+        "className": "InheritanceTest",
+        "expected": "Inheritance PASS"
+      }
+    ]
+  },
+  {
+    "directory": "abstract-classes",
+    "runs": [
+      {
+        "className": "AbstraccionDemo",
+        "expected": "21 C"
+      },
+      {
+        "className": "AbstractionTest",
+        "expected": "Abstraction PASS"
+      }
+    ]
+  },
+  {
+    "directory": "interfaces",
+    "runs": [
+      {
+        "className": "CatalogoDemo",
+        "expected": "[Java, SQL]"
+      },
+      {
+        "className": "DespachoDemo",
+        "expected": "Punto\nLinea"
+      },
+      {
+        "className": "InterfacesTest",
+        "expected": "Interfaces PASS"
+      }
+    ]
+  },
+  {
+    "directory": "arrays",
+    "runs": [
+      {
+        "className": "ArraysDemo",
+        "expected": "3\n20\n60"
+      },
+      {
+        "className": "ArraysTest",
+        "expected": "99\n5\n0\nArrays PASS"
+      }
+    ]
+  },
+  {
+    "directory": "collections",
+    "runs": [
+      {
+        "className": "ColeccionesDemo",
+        "expected": "Java\nSQL\nJava\nTotal: 3"
+      },
+      {
+        "className": "EliminarDemo",
+        "expected": "[1, 1]\n[1]"
+      },
+      {
+        "className": "CollectionsTest",
+        "expected": "Collections PASS"
+      }
+    ]
+  },
+  {
+    "directory": "sets",
+    "runs": [
+      {
+        "className": "SetDemo",
+        "expected": "true\nfalse\ntrue\n2"
+      },
+      {
+        "className": "SetsTest",
+        "expected": "[B, A]\nSets PASS"
+      }
+    ]
+  },
+  {
+    "directory": "maps",
+    "runs": [
+      {
+        "className": "MapDemo",
+        "expected": "10\n15\nfalse\n2"
+      },
+      {
+        "className": "MapsTest",
+        "expected": "A: 10\nB: 10\nMaps PASS"
+      }
+    ]
+  },
+  {
+    "directory": "generics",
+    "runs": [
+      {
+        "className": "Caja",
+        "expected": "Java\n21"
+      },
+      {
+        "className": "GenericsTest",
+        "expected": "Generics PASS"
+      }
+    ]
+  },
+  {
+    "directory": "lambdas",
+    "runs": [
+      {
+        "className": "LambdasDemo",
+        "expected": "Java\nSQL"
+      },
+      {
+        "className": "PredicadoDemo",
+        "expected": "true\nfalse\nfalse"
+      },
+      {
+        "className": "LambdasTest",
+        "expected": "true\nLambdas PASS"
+      }
+    ]
+  },
+  {
+    "directory": "streams",
+    "runs": [
+      {
+        "className": "StreamsDemo",
+        "expected": "true\n[2, 6]"
+      },
+      {
+        "className": "StreamsTest",
+        "expected": "[2, 6]\nStreams PASS"
+      }
+    ]
+  },
+  {
+    "directory": "optional",
+    "runs": [
+      {
+        "className": "OptionalDemo",
+        "expected": "Java\nSin título"
+      },
+      {
+        "className": "OptionalTest",
+        "expected": "A\nA\nOptional PASS"
+      }
+    ]
+  },
+  {
+    "directory": "exceptions",
+    "runs": [
+      {
+        "className": "RecursosDemo",
+        "expected": "Java"
+      },
+      {
+        "className": "PropagacionDemo",
+        "expected": "12\nFormato invalido\nFin"
+      },
+      {
+        "className": "ExceptionsTest",
+        "expected": "Exceptions PASS"
+      }
+    ]
+  },
+  {
+    "directory": "dates",
+    "runs": [
+      {
+        "className": "FechasDemo",
+        "expected": "2026-11-25\n2026-11-26\ntrue"
+      },
+      {
+        "className": "DatesTest",
+        "expected": "Fecha invalida\nDates PASS"
+      }
+    ]
+  },
+  {
+    "directory": "files",
+    "runs": [
+      {
+        "className": "ArchivosDemo",
+        "expected": "21"
+      },
+      {
+        "className": "FilesTest",
+        "expected": "Files PASS"
+      }
+    ]
+  },
+  {
+    "directory": "equality",
+    "runs": [
+      {
+        "className": "IgualdadDemo",
+        "expected": "false\ntrue\n1"
+      },
+      {
+        "className": "IgualdadTest",
+        "expected": "Igualdad PASS"
+      }
+    ]
+  },
+  {
+    "directory": "programming",
+    "runs": [
+      {
+        "className": "Hola",
+        "expected": "Hola"
+      }
+    ]
+  },
+  {
+    "directory": "scanner",
+    "runs": [
+      {
+        "className": "ScannerDemo",
+        "expected": "21\nSol"
+      },
+      {
+        "className": "ScannerFragmentsTest",
+        "expected": "Entero invalido\n21"
+      }
+    ]
+  },
+  {
+    "directory": "packages-and-imports",
+    "runs": [
+      {
+        "className": "app.PaquetesDemo",
+        "expected": "[Java]"
+      }
+    ]
+  },
+  {
+    "directory": "observer",
+    "runs": [
+      {
+        "className": "ObservableDemo",
+        "expected": "Cambio"
+      },
+      {
+        "className": "ObserverTest",
+        "expected": "Observer PASS"
+      }
+    ]
+  },
+  {
+    "directory": "development-environment",
+    "runs": [
+      {
+        "className": "Main",
+        "expected": "10"
+      }
+    ]
+  }
+]

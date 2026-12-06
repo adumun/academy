@@ -39,7 +39,7 @@ para cada valor en la secuencia:
 devolver contador
 ```
 
-Con límites 10 y 20 y secuencia 9, 10, 15, 20, 21, el contador evoluciona 0, 1, 2, 3, 3. Resultado 3.
+Con límites 10 y 20 y secuencia 9, 10, 15, 20, 21, el contador comienza en 0 y, después de cada elemento, vale 0, 1, 2, 3, 3. Resultado 3.
 
 | Caso | Resultado esperado |
 |---|---|
@@ -50,6 +50,10 @@ Con límites 10 y 20 y secuencia 9, 10, 15, 20, 21, el contador evoluciona 0, 1,
 | Mínimo mayor que máximo | Rechazo |
 
 Si la solución devuelve 1 al encontrar la primera coincidencia, resuelve búsqueda y no conteo. Esta diferencia se detecta con el caso de varias coincidencias. Divide en operaciones cuando puedas nombrar responsabilidades sin repetir reglas.
+
+## Comprobación razonada
+
+Con mínimo = máximo = 10 y secuencia 9, 10, 10, 11, el resultado es 2: el intervalo inclusivo admite las dos ocurrencias de 10. Si mínimo = 20 y máximo = 10, se rechaza incluso una secuencia vacía; primero se validan los límites.
 
 ## Conceptos relacionados
 

@@ -21,6 +21,7 @@ Las rutas con espacios se citan. Antes de ejecutar acciones destructivas, verifi
 
 Crea una carpeta de práctica, entra, lista su contenido y vuelve al padre. Si ya instalaste JDK y Git, prueba:
 
+<!-- tool-example:terminal-versions -->
 ```bash
 java -version
 javac -version
@@ -43,6 +44,7 @@ Terminal → shell → programa + argumentos
 
 En Bash:
 
+<!-- tool-example:terminal-bash -->
 ```bash
 pwd
 mkdir -p "carpeta de prueba"
@@ -52,6 +54,7 @@ ls
 
 En PowerShell:
 
+<!-- tool-example:terminal-powershell -->
 ```powershell
 Get-Location
 New-Item -ItemType Directory -Path "carpeta de prueba"
@@ -66,3 +69,7 @@ En Bash, command -v java muestra cómo se resuelve el comando; en PowerShell, Ge
 ## Procedencia didáctica
 
 Adaptación original de [material docente](https://github.com/cmartinezs/DSY1102-DESARROLLO-ORIENTADO-OBJETOS-2026-2/blob/a28dbca877a9ef6e0105777cae48ba4fa252f10c/docs/extras/terminal/README.md), versión fija; los ejemplos son independientes.
+
+## Verificación reproducible
+
+Los bloques se registran en `examples/java/handbook/tool-snippets.json`. El gate `python3 scripts/test-handbook-tools.py` compara los ejemplos con sus fuentes y verifica su comportamiento. Consulta CI del commit. Bash y PowerShell se ejecutan en carpetas temporales independientes; PowerShell en Linux no certifica Windows ni el perfil interactivo.

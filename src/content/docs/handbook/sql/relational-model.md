@@ -41,6 +41,7 @@ Una clave primaria puede contener una o varias columnas; su valor identifica de 
 
 Ejecuta en un esquema nuevo desechable de MariaDB:
 
+<!-- sql-example:sql-relational-join -->
 ```sql
 CREATE TABLE categoria_demo (
     id INT PRIMARY KEY,
@@ -73,3 +74,7 @@ Resultado esperado: Parlante y Microfono, ambos de categoría Audio. Intentar in
 ## Documentación oficial
 
 - [MariaDB: SQL Statements](https://mariadb.com/docs/server/reference/sql-statements/)
+
+## Verificación reproducible de los ejemplos SQL
+
+Los bloques SQL de esta ficha están registrados en `examples/java/handbook/sql-snippets.json` y sincronizados con archivos SQL. El gate `python3 scripts/test-handbook-sql.py` arranca un contenedor MariaDB desechable sin publicar puertos y compara resultados y errores del cliente real. Ejecuta desde la raíz del repositorio con Python 3 y Docker; nunca sobre un servidor existente. Consulta los resultados de CI del commit para confirmar el PASS. Los datos de preparación y las consultas de comprobación complementan los bloques publicados; no constituyen ejemplos alternativos.

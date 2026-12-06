@@ -15,7 +15,7 @@ Un contador registra ocurrencias; un acumulador reúne valores. Para promediar m
 | Paridad | Un entero es par si su resto al dividir por 2 es cero |
 | Porcentaje | 20% de 150 = 150 × 20 / 100 = 30 |
 | Variación | Aumentar 150 un 20% da 180 |
-| Promedio | Suma de valores dividida por cantidad no nula |
+| Promedio | Suma de valores dividida por una cantidad de elementos mayor que cero |
 
 ## Comprobación
 
@@ -51,6 +51,10 @@ El promedio es 5. Para una secuencia vacía no lo sustituyas por cero, porque ce
 ## Ejemplos de contraste
 
 Aumentar 100 en 20 % produce 120; disminuir 120 en 20 % produce 96, no 100, porque cambia la base. Para comprobar paridad interesa el resto cero, incluso con enteros negativos; para envolver posiciones o ciclos hay que definir cómo se trata un resto negativo. Documenta límites y política de redondeo antes de implementar.
+
+## Comprobación razonada
+
+Para −2 y 2, suma 0, cantidad 2 y promedio 0; sin mediciones no hay promedio. Para 1 y 2, el promedio matemático es 1,5: documenta cómo representar esa fracción. Si la base pasa de 0 a 10, el incremento absoluto es 10, pero la variación relativa a cero no está definida sin una convención.
 
 ## Conceptos relacionados
 

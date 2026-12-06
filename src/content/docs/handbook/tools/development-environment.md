@@ -42,6 +42,7 @@ El editor no valida por sí solo todo el comportamiento. El compilador comprueba
 
 Guarda Main.java y ejecútalo con un JDK compatible:
 
+<!-- example:environment-main -->
 ```java
 public class Main {
 
@@ -54,7 +55,7 @@ public class Main {
 }
 ```
 
-Coloca un breakpoint en la impresión. Al llegar, comprueba que cantidad vale 2, precio 5 y total 10. Cambia el valor inicial a 3, recompila y repite. Si observas todavía 10, comprueba qué archivo, configuración y artefacto estás ejecutando. La práctica exige un depurador configurado; la salida indicada es esperada.
+Coloca un breakpoint en la impresión. Al llegar, comprueba que cantidad vale 2, precio 5 y total 10. Cambia el valor inicial a 3, recompila y repite. Si observas todavía 10, comprueba qué archivo, configuración y artefacto estás ejecutando. La práctica exige un depurador configurado; la salida indicada es esperada. El gate JDK ejecuta el Main original y exige salida 10; no automatiza el breakpoint ni la edición interactiva a 3.
 
 ## Aplicaciones
 

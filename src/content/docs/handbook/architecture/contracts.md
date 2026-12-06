@@ -27,6 +27,10 @@ En MVC, la vista presenta datos, el controlador coordina la interacción y el mo
 
 Imagina sustituir el algoritmo de conversión de unidades por otro. Identifica qué código debería cambiar, qué contrato debe permanecer y qué casos deben verificarse. Si el cambio obliga a reescribir todos los consumidores, revisa el acoplamiento.
 
+## Comprobación razonada
+
+Para el modelo decimal ideal, K = °C + 273,15. Una implementación debe devolver 273,15 K para 0 °C y 0 K para −273,15 °C; debe rechazar −273,16 °C. Si utiliza valores aproximados, el contrato debe definir la tolerancia. Comparar dos implementaciones entre sí no basta: ambas podrían compartir un error.
+
 ## Aplicaciones e implementaciones
 
 - [Interfaces Java](/handbook/java/interfaces/): contratos expresados en un lenguaje concreto.
@@ -42,9 +46,9 @@ Una dependencia puede ser estructural (una parte necesita un tipo o módulo) o s
 
 ```text
 Contrato ConversorTemperatura:
-    recibe una temperatura válida en Celsius
+    recibe una temperatura en Celsius (número finito)
     devuelve su equivalente en Kelvin
-    rechaza temperaturas inferiores al cero absoluto
+    rechaza temperaturas inferiores a -273,15 °C
 ```
 
 Dos implementaciones pueden calcular mediante una fórmula o delegar a una biblioteca, pero deben conservar unidad, reglas de entrada y política de errores. Si una retorna Fahrenheit y otra Kelvin, no cumplen el mismo contrato aunque tengan una firma idéntica. Prueba entradas normales, límite físico y valor inválido.

@@ -13,6 +13,7 @@ La [identidad](/handbook/foundations/objects/) distingue objetos. Para referenci
 
 Archivo `IgualdadDemo.java`. Guarda el siguiente código y ejecuta `javac --release 21 IgualdadDemo.java` y `java IgualdadDemo` con JDK 21. No requiere dependencias externas.
 
+<!-- example:equality-coordinates -->
 ```java
 import java.util.HashSet;
 import java.util.Objects;

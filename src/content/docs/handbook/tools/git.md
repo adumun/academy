@@ -9,6 +9,7 @@ Git mantiene historial distribuido de archivos. GitHub aloja repositorios y faci
 
 ## Flujo de trabajo
 
+<!-- tool-example:git-workflow -->
 ```bash
 git status
 git diff
@@ -21,6 +22,7 @@ Ejecuta en una copia de práctica con README.md creado y autor configurado. No a
 
 ## Ramas y conflictos
 
+<!-- tool-example:git-feature -->
 ```bash
 git switch -c feature/documentacion
 git status
@@ -68,3 +70,7 @@ Un clon es un repositorio local con historia y un remoto configurado. Fetch actu
 ## Procedencia didáctica
 
 Adaptación original de [material docente](https://github.com/cmartinezs/DSY1102-DESARROLLO-ORIENTADO-OBJETOS-2026-2/blob/a28dbca877a9ef6e0105777cae48ba4fa252f10c/docs/extras/git-github/README.md), versión fija; los ejemplos son independientes.
+
+## Verificación reproducible
+
+Los bloques se registran en `examples/java/handbook/tool-snippets.json`. El gate `python3 scripts/test-handbook-tools.py` compara los ejemplos con sus fuentes y verifica su comportamiento. Consulta CI del commit. Los comandos locales se ejecutan en un repositorio temporal con configuración aislada, sin remotos. No se certifican GitHub ni Pull Requests.

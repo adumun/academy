@@ -1,0 +1,430 @@
+[
+  {
+    "page": "handbook/java/methods.md",
+    "snippets": [
+      {
+        "id": "method-instance",
+        "file": "methods/MetodosInstanciaDemo.java",
+        "region": "sumar"
+      },
+      {
+        "id": "method-static",
+        "file": "methods/MetodosDemo.java"
+      },
+      {
+        "id": "method-overload",
+        "file": "methods/SobrecargaDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/variables.md",
+    "snippets": [
+      {
+        "id": "variables-declaration",
+        "file": "variables/VariablesFragmentsTest.java",
+        "region": "declaration"
+      },
+      {
+        "id": "variables-demo",
+        "file": "variables/VariablesDemo.java"
+      },
+      {
+        "id": "variables-scope",
+        "file": "variables/VariablesFragmentsTest.java",
+        "region": "scope"
+      },
+      {
+        "id": "variables-final-reference",
+        "file": "variables/VariablesFragmentsTest.java",
+        "region": "final-reference"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/types.md",
+    "snippets": [
+      {
+        "id": "types-declaration",
+        "file": "types/TypesFragmentsTest.java",
+        "region": "declaration"
+      },
+      {
+        "id": "types-demo",
+        "file": "types/TiposDemo.java"
+      },
+      {
+        "id": "types-conversions",
+        "file": "types/TypesFragmentsTest.java",
+        "region": "conversions"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/expressions.md",
+    "snippets": [
+      {
+        "id": "expressions-boolean-range",
+        "file": "expressions/ExpressionsFragmentsTest.java",
+        "region": "boolean-range"
+      },
+      {
+        "id": "expressions-null-guard",
+        "file": "expressions/ExpressionsFragmentsTest.java",
+        "region": "null-guard"
+      },
+      {
+        "id": "expressions-short-circuit",
+        "file": "expressions/CortocircuitoDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/control-flow.md",
+    "snippets": [
+      {
+        "id": "control-flow-decision",
+        "file": "control-flow/ControlFlowFragmentsTest.java",
+        "region": "decision"
+      },
+      {
+        "id": "control-flow-loops",
+        "file": "control-flow/FlujoDemo.java"
+      },
+      {
+        "id": "control-flow-search",
+        "file": "control-flow/BusquedaDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/references.md",
+    "snippets": [
+      {
+        "id": "references-alias",
+        "file": "references/ReferencesFragmentsTest.java",
+        "region": "alias"
+      },
+      {
+        "id": "references-null",
+        "file": "references/ReferenciasDemo.java"
+      },
+      {
+        "id": "references-pass-by-value",
+        "file": "references/AliasDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/classes-and-objects.md",
+    "snippets": [
+      {
+        "id": "classes-and-objects-alias",
+        "file": "classes-and-objects/ObjectsTest.java",
+        "region": "alias"
+      },
+      {
+        "id": "classes-and-objects-libro",
+        "file": "classes-and-objects/Libro.java"
+      },
+      {
+        "id": "classes-and-objects-counter",
+        "file": "classes-and-objects/ContadorValidoDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/constructors.md",
+    "snippets": [
+      {
+        "id": "constructors-range",
+        "file": "constructors/ConstructorDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/composition.md",
+    "snippets": [
+      {
+        "id": "composition-collaboration",
+        "file": "composition/ComposicionDemo.java"
+      },
+      {
+        "id": "composition-snapshot",
+        "file": "composition/DatosPropios.java",
+        "region": "snapshot"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/inheritance.md",
+    "snippets": [
+      {
+        "id": "inheritance-dispatch",
+        "file": "inheritance/HerenciaDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/abstract-classes.md",
+    "snippets": [
+      {
+        "id": "abstract-classes-measurement",
+        "file": "abstract-classes/AbstraccionDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/interfaces.md",
+    "snippets": [
+      {
+        "id": "interfaces-catalog",
+        "file": "interfaces/CatalogoDemo.java"
+      },
+      {
+        "id": "interfaces-dispatch",
+        "file": "interfaces/DespachoDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/arrays.md",
+    "snippets": [
+      {
+        "id": "arrays-arraysdemo",
+        "file": "arrays/ArraysDemo.java"
+      },
+      {
+        "id": "arrays-alias-copy",
+        "file": "arrays/ArraysTest.java",
+        "region": "alias-copy"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/collections.md",
+    "snippets": [
+      {
+        "id": "collections-coleccionesdemo",
+        "file": "collections/ColeccionesDemo.java"
+      },
+      {
+        "id": "collections-eliminardemo",
+        "file": "collections/EliminarDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/sets.md",
+    "snippets": [
+      {
+        "id": "sets-setdemo",
+        "file": "sets/SetDemo.java"
+      },
+      {
+        "id": "sets-insertion-order",
+        "file": "sets/SetsTest.java",
+        "region": "insertion-order"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/maps.md",
+    "snippets": [
+      {
+        "id": "maps-mapdemo",
+        "file": "maps/MapDemo.java"
+      },
+      {
+        "id": "maps-entries",
+        "file": "maps/MapsTest.java",
+        "region": "entries"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/generics.md",
+    "snippets": [
+      {
+        "id": "generics-typed-list",
+        "file": "generics/GenericsTest.java",
+        "region": "typed-list"
+      },
+      {
+        "id": "generics-caja",
+        "file": "generics/Caja.java"
+      },
+      {
+        "id": "generics-first",
+        "file": "generics/GenericsTest.java",
+        "region": "first"
+      },
+      {
+        "id": "generics-upper-bound",
+        "file": "generics/GenericsTest.java",
+        "region": "upper-bound"
+      },
+      {
+        "id": "generics-choose",
+        "file": "generics/GenericsTest.java",
+        "region": "choose"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/lambdas.md",
+    "snippets": [
+      {
+        "id": "lambdas-predicate",
+        "file": "lambdas/LambdasTest.java",
+        "region": "predicate"
+      },
+      {
+        "id": "lambdas-lambdasdemo",
+        "file": "lambdas/LambdasDemo.java"
+      },
+      {
+        "id": "lambdas-predicadodemo",
+        "file": "lambdas/PredicadoDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/streams.md",
+    "snippets": [
+      {
+        "id": "streams-streamsdemo",
+        "file": "streams/StreamsDemo.java"
+      },
+      {
+        "id": "streams-loop-equivalence",
+        "file": "streams/StreamsTest.java",
+        "region": "loop-equivalence"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/optional.md",
+    "snippets": [
+      {
+        "id": "optional-optionaldemo",
+        "file": "optional/OptionalDemo.java"
+      },
+      {
+        "id": "optional-fallback",
+        "file": "optional/OptionalTest.java",
+        "region": "fallback"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/exceptions.md",
+    "snippets": [
+      {
+        "id": "exceptions-dao-boundary",
+        "file": "exceptions/ExceptionsTest.java",
+        "region": "dao-boundary"
+      },
+      {
+        "id": "exceptions-recursosdemo",
+        "file": "exceptions/RecursosDemo.java"
+      },
+      {
+        "id": "exceptions-propagaciondemo",
+        "file": "exceptions/PropagacionDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/dates.md",
+    "snippets": [
+      {
+        "id": "dates-fechasdemo",
+        "file": "dates/FechasDemo.java"
+      },
+      {
+        "id": "dates-sql-date",
+        "file": "dates/DatesTest.java",
+        "region": "sql-date"
+      },
+      {
+        "id": "dates-invalid-date",
+        "file": "dates/DatesTest.java",
+        "region": "invalid-date"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/files.md",
+    "snippets": [
+      {
+        "id": "files-archivosdemo",
+        "file": "files/ArchivosDemo.java"
+      },
+      {
+        "id": "files-path",
+        "file": "files/FilesTest.java",
+        "region": "path"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/equality.md",
+    "snippets": [
+      {
+        "id": "equality-coordinates",
+        "file": "equality/IgualdadDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/programming.md",
+    "snippets": [
+      {
+        "id": "programming-hola",
+        "file": "programming/Hola.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/scanner.md",
+    "snippets": [
+      {
+        "id": "scanner-next-line",
+        "file": "scanner/ScannerDemo.java"
+      },
+      {
+        "id": "scanner-retry",
+        "file": "scanner/ScannerFragmentsTest.java",
+        "region": "retry"
+      }
+    ]
+  },
+  {
+    "page": "handbook/java/packages-and-imports.md",
+    "snippets": [
+      {
+        "id": "packages-app",
+        "file": "packages-and-imports/PaquetesDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/architecture/observer.md",
+    "snippets": [
+      {
+        "id": "observer-publish",
+        "file": "observer/ObservableDemo.java"
+      }
+    ]
+  },
+  {
+    "page": "handbook/tools/development-environment.md",
+    "snippets": [
+      {
+        "id": "environment-main",
+        "file": "development-environment/Main.java"
+      }
+    ]
+  }
+]
