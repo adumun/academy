@@ -93,3 +93,8 @@ body:has(.academy-home-marker) .hero a:focus-visible { outline-color: #70decf; }
   body:has(.academy-home-marker) .hero { padding: 1.25rem; }
   body:has(.academy-home-marker) .hero .actions { flex-direction: column; align-items: stretch; }
 }
+
+/* Keep the six primary intentions balanced in desktop and tablet layouts. */
+.academy-home-intents > ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
