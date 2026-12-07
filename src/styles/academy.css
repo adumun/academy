@@ -98,3 +98,10 @@ body:has(.academy-home-marker) .hero a:focus-visible { outline-color: #70decf; }
 .academy-home-intents > ul {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 }
+
+.academy-labs-start {padding:1.25rem;border:1px solid var(--sl-color-gray-5);border-radius:.8rem;background:var(--sl-color-bg-nav)}
+.academy-labs-start form {display:grid;grid-template-columns:1fr auto;gap:.75rem;align-items:end}
+.academy-labs-start label {grid-column:1/-1;font-weight:600}
+.academy-labs-start input,.academy-labs-start button {min-width:0;min-height:44px;padding:.6rem .8rem;border:1px solid var(--sl-color-gray-4);border-radius:.5rem;font:inherit;background:var(--sl-color-bg);color:var(--sl-color-text)}
+.academy-labs-start button {background:var(--sl-color-accent-high);color:var(--sl-color-black);font-weight:700;cursor:pointer}
+@media(max-width:480px){.academy-labs-start form {grid-template-columns:1fr}}

@@ -30,13 +30,13 @@ Una sola Academy, distintas formas de desarrollar tus capacidades.
   [Abrir Handbook](/handbook/)
 - **Practicar** · Disponible  
   Resuelve ejercicios, simulaciones y actividades de Academic Labs.  
-  [Explorar Academic Labs](https://academic-labs.adumun.cl/)
+  [Explorar Academic Labs](/labs/)
 - **Construir** · Disponible  
   Aplica conocimientos en soluciones integradoras con incrementos verificables.  
   [Explorar Projects](/projects/)
 - **Demostrar** · En desarrollo  
   La futura evaluación de suficiencia (Skip Learning) permitirá demostrar conocimientos previos sin repetir contenido. Hoy puedes realizar las prácticas y comprobar sus resultados.  
-  [Practicar y comprobar](https://academic-labs.adumun.cl/)
+  [Practicar y comprobar](/labs/)
 - **Certificar** · En diseño  
   Trabajamos en credenciales verificables y reconocimiento institucional. No ofrecemos todavía certificaciones profesionales ni convalidaciones.
 
