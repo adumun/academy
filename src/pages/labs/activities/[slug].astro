@@ -1,0 +1,36 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { published, topicById, courseByCode, executionUrl } from '../../../data/academic-labs/catalog.mjs';
+export function getStaticPaths() {
+  return published.map(activity=>({params:{slug:activity.id},props:{activity}}));
+}
+const {activity:a}=Astro.props;
+---
+<StarlightPage frontmatter={{title:a.title,description:a.description,template:'splash'}}>
+  <div class="lab-detail">
+    <p><a href="/labs/">Academic Labs</a> / <a href="/labs/explore/">Explorar</a></p>
+    <p>{a.description}</p>
+    <h2>Objetivos de aprendizaje</h2>
+    <ul>{a.learningObjectives.map(o=><li>{o}</li>)}</ul>
+    <h2>Información de la actividad</h2>
+    <dl>
+      <dt>Temáticas</dt><dd>{a.topicIds.map(id=>topicById.get(id).name).join(' · ')}</dd>
+      <dt>Asignaturas relacionadas</dt><dd>{a.courseCodes.map(code=>code+' · '+courseByCode.get(code).name).join(' · ') || 'Sin asignatura específica'}</dd>
+      {a.durationMinutes && <><dt>Duración orientativa</dt><dd>{a.durationMinutes} minutos</dd></>}
+      <dt>Versión catalogada</dt><dd>{a.version}</dd>
+      <dt>Evidencia</dt><dd>{a.evidence==='txt'?'Exportación TXT según instrucciones de la actividad. No acredita autoría ni dominio.':'Consulta las instrucciones de la actividad.'}</dd>
+    </dl>
+    <p>Revisa los requisitos en la actividad original. Si es híbrida, necesitarás ejecutar sus herramientas en tu equipo.</p>
+    <a class="lab-launch" href={executionUrl(a)}>Iniciar laboratorio en Academic Labs ↗</a>
+    <p>La práctica se abre en el origen independiente de Academic Labs. No se transfieren cuentas, respuestas ni progreso desde Academy.</p>
+    <p><a href="/labs/explore/">Volver a explorar</a></p>
+  </div>
+</StarlightPage>
+<style>
+  .lab-detail {max-width:56rem;margin:auto;overflow-wrap:anywhere}
+  .lab-detail dl {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.65rem;padding:1rem;border:1px solid var(--sl-color-gray-5);border-radius:.75rem}
+  .lab-detail dt {font-weight:700}
+  .lab-detail dd {margin:0}
+  .lab-launch {display:inline-flex;align-items:center;min-height:44px;padding:.75rem 1rem;background:var(--sl-color-accent-high);color:var(--sl-color-black);border-radius:.6rem;font-weight:700}
+  @media(max-width:480px){.lab-detail dl{grid-template-columns:1fr}}
+</style>
