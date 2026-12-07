@@ -1,6 +1,6 @@
 // Editorial scopes only. This is not a competency or learning graph.
 export function classifyRoute(route) {
-    if (route === '/' || route === '/handbook/' || route.startsWith('/paths/')) {
+    if (route === '/' || route === '/handbook/' || route === '/labs/' || route.startsWith('/paths/')) {
         return 'navigation';
     }
 
