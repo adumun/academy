@@ -17,7 +17,7 @@ const routes = [
   '/handbook/sql/relational-model/', '/handbook/java/jdbc/', '/handbook/java/javafx/',
   '/handbook/tools/maven/', '/handbook/architecture/',
   '/paths/software-developer/', '/paths/dsy1102/',
-  '/projects/', '/projects/petcare/', '/projects/mediahub/', '/projects/time-capsule-fx/',
+  '/labs/', '/projects/', '/projects/petcare/', '/projects/mediahub/', '/projects/time-capsule-fx/',
 ];
 for (const route of routes) {
   assert.ok(html.includes('href="' + route + '"') || html.includes("href='" + route + "'"), 'Missing landing link: ' + route);
@@ -25,6 +25,6 @@ for (const route of routes) {
   assert.ok(existsSync(target), 'Missing generated page: ' + route);
   assert.ok(!readFileSync(target, 'utf8').includes('class="academy-home-marker"'), 'Home-only marker leaked into ' + route);
 }
-assert.ok(html.includes('https://academic-labs.adumun.cl/'), 'Legacy Academic Labs entry retained');
+assert.ok(html.includes('href="/labs/"'), 'Integrated Academic Labs entry');
 assert.ok(html.includes('no cobra ni emite certificaciones'), 'Unimplemented commerce and certifications disclosed');
-console.log('PASS: generated Academy landing, semantic lists, 14 internal destinations, existing Labs entry, capability disclosures and home-only scope.');
+console.log('PASS: generated Academy landing, semantic lists, 15 internal destinations, integrated Labs entry, capability disclosures and home-only scope.');
