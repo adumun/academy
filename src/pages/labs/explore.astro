@@ -1,0 +1,70 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { published, topics, courses, topicById, searchText, activityUrl, origin } from '../../data/academic-labs/catalog.mjs';
+---
+<StarlightPage frontmatter={{title:'Explorar laboratorios',description:'Catálogo público de actividades de Academic Labs.',template:'splash'}}>
+  <div class="labs-explorer">
+    <p><a href="/labs/">← Academic Labs</a> · <a href="/">Inicio Academy</a></p>
+    <p>Busca una actividad por contenido, temática o asignatura. Los laboratorios se abren en su entorno original.</p>
+    <form id="labs-filters" action="/labs/explore/" method="get" role="search">
+      <label>Buscar<input name="q" type="search" maxlength="120" placeholder="Java, JDBC, eventos..."/></label>
+      <label>Temática<select name="topic"><option value="">Todas las temáticas</option>{topics.map(t=><option value={t.id}>{t.name}</option>)}</select></label>
+      <label>Asignatura<select name="course"><option value="">Todas las asignaturas</option>{courses.map(c=><option value={c.code}>{c.code} · {c.name}</option>)}</select></label>
+      <button type="submit">Buscar</button>
+      <a href="/labs/explore/">Limpiar filtros</a>
+    </form>
+    <p id="labs-count" role="status" aria-live="polite">{published.length} actividades</p>
+    <noscript><p>El catálogo completo sigue disponible. Para filtrar necesitas JavaScript o puedes usar el <a href={origin+'/explore/'}>explorador original</a>.</p></noscript>
+    <div class="labs-grid">
+      {published.map(a=><article class="labs-card" data-search={searchText(a)} data-topics={a.topicIds.join(' ')} data-courses={a.courseCodes.join(' ')}>
+        <p class="labs-tag">{topicById.get(a.topicIds[0]).name}</p>
+        <h2><a href={activityUrl(a)}>{a.title}</a></h2>
+        <p>{a.description}</p>
+        <p class="labs-meta">{[...a.courseCodes,a.durationMinutes ? a.durationMinutes+' min aprox.' : '',a.evidence==='txt'?'Evidencia TXT':''].filter(Boolean).join(' · ')}</p>
+        <a href={activityUrl(a)}>Ver actividad →</a>
+      </article>)}
+    </div>
+    <p id="labs-empty" hidden>No encontramos actividades con estos filtros. <a href="/labs/explore/">Ver todas</a>.</p>
+  </div>
+</StarlightPage>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#labs-filters');
+  const cards = [...document.querySelectorAll<HTMLElement>('.labs-card')];
+  const count = document.querySelector('#labs-count');
+  const empty = document.querySelector<HTMLElement>('#labs-empty');
+  const normal = (value:string) => value.toLocaleLowerCase('es').normalize('NFD').replace(/\p{Diacritic}/gu,'');
+  if (form && count && empty) {
+    const params = new URLSearchParams(location.search);
+    const q = form.elements.namedItem('q') as HTMLInputElement;
+    const topic = form.elements.namedItem('topic') as HTMLSelectElement;
+    const course = form.elements.namedItem('course') as HTMLSelectElement;
+    q.value = (params.get('q') || '').slice(0,120);
+    topic.value = params.get('topic') || '';
+    course.value = params.get('course') || '';
+    let visible = 0;
+    for (const card of cards) {
+      const match = (!topic.value || card.dataset.topics?.split(' ').includes(topic.value)) &&
+        (!course.value || card.dataset.courses?.split(' ').includes(course.value)) &&
+        card.dataset.search?.includes(normal(q.value.trim()));
+      card.hidden = !match;
+      if (match) visible++;
+    }
+    count.textContent = visible+' '+(visible===1?'actividad':'actividades');
+    empty.hidden = visible!==0;
+  }
+</script>
+<style>
+  .labs-explorer {max-width:76rem;margin:auto}
+  #labs-filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.9rem;align-items:end;margin-block:1.5rem}
+  #labs-filters label {display:grid;gap:.35rem;min-width:0;font-weight:600}
+  #labs-filters input,#labs-filters select,#labs-filters button {width:100%;min-height:44px;padding:.55rem;border:1px solid var(--sl-color-gray-4);border-radius:.5rem;background:var(--sl-color-bg);color:var(--sl-color-text);font:inherit}
+  #labs-filters button {background:var(--sl-color-accent-high);color:var(--sl-color-black);font-weight:700;cursor:pointer}
+  .labs-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+  .labs-card {display:flex;flex-direction:column;gap:.65rem;border:1px solid var(--sl-color-gray-5);background:var(--sl-color-bg-nav);border-radius:.85rem;padding:1.15rem;min-width:0;overflow-wrap:anywhere}
+  .labs-card h2,.labs-card p {margin:0}
+  .labs-card h2 {font-size:1.2rem}
+  .labs-card>a:last-child {margin-top:auto}
+  .labs-tag,.labs-meta {font-size:.875rem;color:var(--sl-color-gray-2)}
+  .labs-explorer [hidden] {display:none!important}
+  .labs-explorer :focus-visible {outline:3px solid var(--sl-color-accent-high);outline-offset:3px}
+</style>
